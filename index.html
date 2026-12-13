@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designing my new portfolio</title>
+<style>
+html,body{margin:0;height:100%;background:#05080b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+</style>
+</head>
+<body>
+<h2 class="sr-only">Version 52: 2D villi scene; the submersible turns away from the viewer and drives into the villi, the camera holds then chases from behind, and the projects view shows the submersible from the rear, left half at the right edge.</h2>
+<div id="wrap" style="position:relative;width:100%;height:100vh;overflow:hidden;background:#05080b;touch-action:none;">
+<canvas id="c" style="position:absolute;inset:0;width:100%;height:100%;display:block;"></canvas>
+<div style="position:absolute;left:14px;top:10px;font-size:12px;color:#9fb2b7;pointer-events:none;z-index:6;">Designing my new portfolio · work in progress</div>
+<div id="center" style="position:absolute;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:14px;z-index:2;"></div>
+<div id="hit" role="button" tabindex="0" aria-label="Open navigation" style="position:absolute;cursor:pointer;border-radius:40%;z-index:4;"></div>
+<div id="zone" style="position:absolute;z-index:4;display:none;"></div>
+<div id="nav" style="position:absolute;inset:0;pointer-events:none;z-index:5;"></div>
+<div id="hint" style="position:absolute;right:14px;bottom:10px;font-size:12px;color:#7f959b;pointer-events:none;z-index:6;">Move your mouse around to explore</div>
+</div>
+<script>
+(()=>{
+const wrap=document.getElementById('wrap'),c=document.getElementById('c'),ctx=c.getContext('2d');
+const mk=()=>{const cv=document.createElement('canvas');return[cv,cv.getContext('2d')];};
+const[hc,hx]=mk(),[ic,ix]=mk(),[lc,lx]=mk(),[sc,sx]=mk(),[bc,bx]=mk(),[bc2,bx2]=mk();
+const center=document.getElementById('center'),hit=document.getElementById('hit'),zone=document.getElementById('zone'),nav=document.getElementById('nav'),hint=document.getElementById('hint');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R=(a,b)=>a+Math.random()*(b-a);let HK=1,SUBA=1,IK=1,PROP=0,FDT=1;
+// 冲刺：在作品页点别的页面按钮时，潜水器加速 2 秒再减速；绒毛从身边掠过（世界往后流动一整圈，结束时刚好回到原位）
+const DASH={t:-1,off:0,prev:0,I:0,SI:0,sub:0,cam:0,v:0,gap:0};const CF={x:0,y:0,z:0};let PAGE='Projects';
+// 开场（共 3 秒）：先暗 0.4s；光的前沿从左上角往下推进；光到达后，每根绒毛亮起的速度 = 它被光照到的强度（和平时「被光照到更亮」同一套光照）；光束正下方先亮，光束之间的暗处最后亮
+let introT=0,VV=1;const OP={beam:reduce?1:0,vil:reduce?1:0,sub:reduce?1:0,done:reduce};
+const F0=0.4,F1=2.7,END_T=3.0;let FR=0,FD0=0,FD1=1,FSOFT=1,IDT=0;
+const css=(el,o)=>{for(const k in o)el.style.setProperty(k,o[k],'important');};
+const smooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
+const eIO=t=>0.5-0.5*Math.cos(Math.PI*Math.max(0,Math.min(1,t))),lerp=(a,b,t)=>a+(b-a)*t;
+const SEG=[];const add=(p,q,k,w,n)=>SEG.push({p,q,k,w:w||1,n});
+const poly=(pts,k,w,cl,nf)=>{for(let i=0;i<pts.length-1;i++)add(pts[i],pts[i+1],k,w,nf&&nf(pts[i],pts[i+1]));if(cl)add(pts[pts.length-1],pts[0],k,w,nf&&nf(pts[pts.length-1],pts[0]));};
+(()=>{const C=[0.42,0.02,0],SR=0.36;const sN=(a,b)=>{const m=[(a[0]+b[0])/2-C[0],(a[1]+b[1])/2-C[1],(a[2]+b[2])/2],l=Math.hypot(...m)||1;return[m[0]/l,m[1]/l,m[2]/l];};
+for(let j=0;j<8;j++){const b=j/8*Math.PI,pts=[];for(let k=0;k<=36;k++){const u=k/36*6.283;pts.push([C[0]+SR*Math.cos(u),C[1]+SR*Math.sin(u)*Math.cos(b),SR*Math.sin(u)*Math.sin(b)]);}
+for(let i=0;i<pts.length-1;i++){if(pts[i][0]<0.2||pts[i+1][0]<0.2)continue;add(pts[i],pts[i+1],'glass',1,sN(pts[i],pts[i+1]));}}
+for(const u of[0.35,0.75,1.15,1.45]){const x=C[0]+SR*Math.cos(u),r=SR*Math.sin(u),pts=[];for(let k=0;k<32;k++){const a=k/32*6.283;pts.push([x,C[1]+Math.cos(a)*r,Math.sin(a)*r]);}poly(pts,'glass',0.8,true,sN);}
+const bs=x=>x>-0.5?1:1-0.55*Math.pow((-0.5-x)/0.42,1.5);
+for(const x of[0.2,0.0,-0.25,-0.5,-0.72,-0.86]){const s=bs(x),pts=[];for(let k=0;k<28;k++){const a=k/28*6.283;pts.push([x,0.02+Math.cos(a)*0.27*s,Math.sin(a)*0.3*s]);}poly(pts,x>0.1?'frame':'ring',x>0.1?1.2:0.6,true);}
+for(let j=0;j<10;j++){const a=j/10*6.283,pts=[];for(let i=0;i<=16;i++){const x=0.2-i/16*1.12,s=bs(x);pts.push([x,0.02+Math.cos(a)*0.27*s,Math.sin(a)*0.3*s]);}for(let i=0;i<pts.length-1;i++)add(pts[i],pts[i+1],'long',1,[0,Math.cos(a),Math.sin(a)]);}
+poly([[-0.42,0.28,0],[-0.74,0.47,0],[-0.86,0.47,0],[-0.82,0.2,0]],'part',1);
+for(const zs of[1,-1]){const z=0.15*zs;poly([[0.3,-0.3,z],[0.26,-0.33,z],[-0.48,-0.33,z],[-0.52,-0.3,z]],'part',0.9);poly([[0.12,-0.23,z*0.95],[0.14,-0.33,z]],'part',0.7);}
+const duct=(cx,cy,cz,r,len)=>{for(const dx of[len/2,-len/2]){const pts=[];for(let i=0;i<18;i++){const a=i/18*6.283;pts.push([cx+dx,cy+Math.cos(a)*r,cz+Math.sin(a)*r]);}poly(pts,'part',1,true);}};
+for(const zs of[1,-1]){duct(-0.5,0,0.46*zs,0.09,0.18);poly([[-0.5,0,0.29*zs],[-0.5,0,0.37*zs]],'part',1);}duct(-1.0,0.02,0,0.13,0.12);
+for(const zs of[1,-1]){const z=0.08*zs;poly([[0.42,-0.2,z],[0.28,-0.2,z],[0.24,0.06,z],[0.29,0.08,z],[0.33,-0.15,z],[0.45,-0.15,z]],'seat',0.8);}
+for(const L of[[0.6,-0.3,0.17],[0.6,-0.3,-0.17]]){const pts=[];for(let k=0;k<12;k++){const a=k/12*6.283;pts.push([L[0],L[1]+Math.cos(a)*0.035,L[2]+Math.sin(a)*0.035]);}poly(pts,'part',1.1,true);}})();
+const LIGHTS=[[0.6,-0.3,0.17],[0.6,-0.3,-0.17]];
+const blades=(cx,cy,cz,r,n,rot)=>{const out=[];for(let b=0;b<n;b++){const a0=rot+b/n*6.283,e1=[],e2=[];for(let i=0;i<=4;i++){const t=i/4,rr=0.012+t*r,sk=t*0.5,wd=0.35*(1-Math.pow(t-0.45,2)*1.6);e1.push([cx,cy+Math.cos(a0+sk)*rr,cz+Math.sin(a0+sk)*rr]);e2.push([cx,cy+Math.cos(a0+sk+wd)*rr,cz+Math.sin(a0+sk+wd)*rr]);}
+const pts=e1.concat(e2.reverse());for(let i=0;i<pts.length-1;i++)out.push({p:pts[i],q:pts[i+1],k:'prop',w:0.9});}return out;};
+const BK=8;let W,H,dpr,T=0;
+function renderSub(g,V,ND,alpha,lightSz,lw){if(alpha<=0.01)return;const rot=reduce?0:PROP;lw=lw||1;
+const all=SEG.concat(blades(-1.0,0.02,0,0.11,5,rot),blades(-0.5,0,0.46,0.075,4,-rot*1.3),blades(-0.5,0,-0.46,0.075,4,rot*1.3));
+const bk=Array.from({length:BK},()=>[]);
+for(const s of all){const a=V(s.p),b=V(s.q);if(a[0]>W+6&&b[0]>W+6)continue;const dm=(a[2]+b[2])/2;let br=0.3+0.7*Math.max(0,Math.min(1,(dm+0.6)/1.2));
+if(s.n){const rim=1-Math.abs(ND(s.n));br*=(s.k==='glass'?0.45:0.35)+(s.k==='glass'?1.2:1.0)*rim*rim;}
+if(s.k==='ring')br*=0.55;if(s.k==='seat')br*=0.6;if(s.k==='frame')br*=1.15;br*=s.w;
+const bi=Math.max(0,Math.min(BK-1,Math.round(br/1.4*(BK-1))));bk[bi].push(a[0],a[1],b[0],b[1]);}
+sx.setTransform(dpr,0,0,dpr,0,0);sx.clearRect(0,0,W,H);sx.globalCompositeOperation='lighter';sx.lineCap='round';
+for(const L of LIGHTS){const p=V(L);if(p[0]>W)continue;const fa=Math.max(0.12,smooth(-0.35,0.15,p[2]));const hg=sx.createRadialGradient(p[0],p[1],0,p[0],p[1],lightSz);hg.addColorStop(0,`rgba(225,230,255,${0.85*alpha*fa})`);hg.addColorStop(1,'rgba(140,150,255,0)');sx.fillStyle=hg;sx.fillRect(p[0]-lightSz,p[1]-lightSz,lightSz*2,lightSz*2);}
+for(let i=0;i<BK;i++){const ar=bk[i];if(!ar.length)continue;const lv=(i+0.5)/BK*1.4*alpha;
+for(const[w,o,col]of[[6,0.08,'140,150,255'],[2.6,0.24,'150,160,255'],[1.3,0.8,'226,230,255']]){sx.strokeStyle=`rgba(${col},${Math.min(1,o*lv)})`;sx.lineWidth=w*lw;sx.beginPath();for(let j=0;j<ar.length;j+=4){sx.moveTo(ar[j],ar[j+1]);sx.lineTo(ar[j+2],ar[j+3]);}sx.stroke();}}
+g.globalCompositeOperation='lighter';g.filter='blur(0.7px)';g.drawImage(sc,0,0,W,H);g.filter='none';g.globalCompositeOperation='source-over';}
+const N=10,GC='140,150,255';
+let CX,CY,RX,RY,AL,TOP,OX,OY,Ro,CYo,SCl,HS=[],HB=[],IS=[],IF=[],SUB={cx:0,cy:0,s:300,r:100},PX=[],minPill=0;
+const AMP=new Float32Array(N);for(let i=0;i<N;i++){const u=(i+1)/N;AMP[i]=u<=0.5?1.5:1.5+(u-0.5);}
+const B=[{o:-.15,w:.055,s:.75,p:R(0,9)},{o:-.03,w:.08,s:1,p:R(0,9)},{o:.09,w:.05,s:.7,p:R(0,9)},{o:.19,w:.065,s:.55,p:R(0,9)},{o:.02,w:.17,s:.3,p:R(0,9)}];
+// 每道光束由几条细光丝组成，各自轻微摆动、明暗呼吸，再整体柔化，像水下真实的丁达尔光
+for(const b of B){b.rays=Array.from({length:b.w>0.1?7:5},()=>({o:R(-0.9,0.9),w:R(0.12,0.42),k:R(0.075,0.15),f:R(0.15,0.45),p:R(0,9),l:R(0.85,1.15)}));}
+function beams(){const base=Math.atan2(CY-OY,CX-OX);for(const b of B){b.a=base+b.o+0.15*Math.sin(T*0.18+b.p)+0.06*Math.sin(T*0.41+b.p*2);b.cw=b.w*(1+0.4*Math.sin(T*0.3+b.p*3));b.cs=b.s*(0.65+0.35*Math.sin(T*0.5+b.p));}}
+function lightAt(x,y){const a=Math.atan2(y-OY,x-OX);let L=0;for(const b of B){const d=(a-b.a)/b.cw;L+=b.cs*Math.exp(-d*d);}return Math.min(1.3,L);}
+let mx=-9999,my=-9999,px=null,rvx=0,svx=0,act=0,spd=0,mode='orbit';
+wrap.addEventListener('pointermove',e=>{const r=wrap.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(px!==null)rvx+=x-px;px=x;mx=x;my=y;act=1;});
+wrap.addEventListener('pointerleave',()=>{px=null;act=0;});
+function sway(s,dt,MR,home){const P=s.P,seg=s.len/N;
+if(act&&(mode==='orbit'||mode==='inner')){let best=1e9;for(let i=Math.floor(N*0.5);i<=N;i+=2){const d=Math.hypot(P[i*2]-mx,P[i*2+1]-my);if(d<best)best=d;}
+if(best<MR*2.5){const f=Math.exp(-best*best/(2*MR*MR));s.push+=svx*f*(home?0.01:0.006)*dt;const a2=f*Math.min(1,spd/12)*0.08*dt;if(a2>0.004){s.glow=Math.min(1,s.glow+a2);s.hold=60;}}}
+if(s.hold>0)s.hold-=dt;else s.glow*=Math.pow(0.978,dt);s.push*=Math.pow(0.985,dt);s.push=Math.max(-1.3,Math.min(1.3,s.push));
+const KX=s.kx===undefined?s.x:s.kx,gust=0.5+0.5*Math.sin(T*0.21+KX*0.002);let x=s.x,y=s.y;P[0]=x;P[1]=y;
+for(let i=0;i<N;i++){const u=(i+1)/N,wave=Math.sin(T*0.8*s.sp-KX*0.009-u*1.8+s.ph*0.25)+0.3*Math.sin(T*1.6-KX*0.02-u*3+s.ph);
+const tgt=((0.1+0.16*gust)*Math.pow(u,0.7)+0.24*wave*Math.pow(u,0.9)+s.push*Math.pow(u,1.3))*AMP[i]*(home?0.85:0.6);
+s.a[i]+=(tgt-s.a[i])*(0.05-0.03*u)*dt;const ang=s.tilt*(1-u*0.5)+s.a[i];x+=Math.sin(ang)*seg;y-=Math.cos(ang)*seg;P[(i+1)*2]=x;P[(i+1)*2+1]=y;}}
+function strand(g,s,lit,litb,alz){const P=s.P,ex=P[N*2],ey=P[N*2+1];const rr=30+litb*50|0,rg=42+litb*56|0,rb=46+litb*56|0;
+const gr=g.createLinearGradient(s.x,s.y,ex,ey);gr.addColorStop(0,`rgba(${rr},${rg},${rb},0)`);gr.addColorStop(0.15,`rgba(${rr},${rg},${rb},${0.25*VV})`);gr.addColorStop(0.35,`rgba(${rr},${rg},${rb},${0.8*alz*VV})`);
+gr.addColorStop(1,`rgba(${55+lit*155|0},${70+lit*155|0},${76+lit*152|0},${(0.62+lit*0.33)*alz*VV})`);
+g.strokeStyle=gr;g.lineWidth=s.w;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(P[0],P[1]);for(let i=1;i<N;i++)g.quadraticCurveTo(P[i*2],P[i*2+1],(P[i*2]+P[i*2+2])/2,(P[i*2+1]+P[i*2+3])/2);g.lineTo(ex,ey);g.stroke();
+if(s.glow>0.02&&VV>0.5){const k=N-5,qx=(P[k*2]+P[k*2+2])/2,qy=(P[k*2+1]+P[k*2+3])/2,G=s.glow,gg=g.createLinearGradient(qx,qy,ex,ey);
+gg.addColorStop(0,`rgba(${GC},0)`);gg.addColorStop(0.4,`rgba(${GC},${G*0.18})`);gg.addColorStop(0.75,`rgba(${GC},${G*0.68})`);gg.addColorStop(1,`rgba(${GC},${G*0.97})`);
+g.strokeStyle=gg;g.beginPath();g.moveTo(qx,qy);for(let i=k+1;i<N;i++)g.quadraticCurveTo(P[i*2],P[i*2+1],(P[i*2]+P[i*2+2])/2,(P[i*2+1]+P[i*2+3])/2);g.lineTo(ex,ey);g.stroke();}}
+function hdraw(g,s){const P=s.P,k=CAMk,df=lerp(0.4+0.65*s.z,0.9,k),Lt=lerp(lightAt(P[N*2],P[N*2+1]),Math.max(ilight(P[N*2],P[N*2+1]),0.32*smooth(W*0.55,W*0.95,P[N*2])),k),Lr=lerp(lightAt(s.x,s.y),0.15,k);if(!OP.done){if(s.rv===undefined)s.rv=0;const dd=Math.hypot(P[N*2]-OX,P[N*2+1]-OY);const gate=smooth(dd-FSOFT*0.35,dd+FSOFT*0.4,FR);s.rv=Math.min(1,Math.max(s.rv+IDT*gate*(0.7+3.2*Math.min(1,Lt)),smooth(END_T-0.45,END_T,introT)));VV=s.rv;if(VV<0.005){VV=1;return;}}const VV0=VV;VV*=s.fa;strand(g,s,Math.min(1,(0.08+Lt*0.85)*df),Math.min(1,(0.04+Lr*0.35)*df),lerp(0.6+0.4*s.z,1,k));VV=1;}
+function ilight(x,y){const a=Math.atan2(y+H*0.6,x+W*0.05),b=Math.atan2(H*1.1,W*0.25);return Math.exp(-Math.pow((a-b-0.12*Math.sin(T*0.2))/0.22,2));}
+function idraw(g,s){const P=s.P,L=Math.max(ilight(P[N*2],P[N*2+1]),0.32*smooth(W*0.55,W*0.95,P[N*2]));strand(g,s,Math.min(1,(0.1+L*0.7)*(0.5+0.5*s.z)),0.15*(0.5+0.5*s.z),1);}
+const CAM={Z:1,ax:0,ay:0,fx:0,fy:0,k:0};
+const zAt=d=>1+(CAM.Z-1)*(0.5+0.95*d);
+function setCam(g,d){const z=zAt(d);g.setTransform(dpr*z,0,0,dpr*z,dpr*(CAM.ax-CAM.fx*z),dpr*(CAM.ay-CAM.fy*z));return z;}
+const camPt=(x,y,d)=>{const z=zAt(d);return[CAM.ax+(x-CAM.fx)*z,CAM.ay+(y-CAM.fy)*z,z];};
+const PH=0.5,K=Math.sin(PH),CPH=Math.cos(PH);
+const SP={x:0,y:0,s:1,psi:0,near:1,a:1,wx:0,wz:0,lift:0};
+const SUBD=0.78;
+// ===== 统一的 3D 世界 + 一台透视摄像机 =====
+// 世界坐标：x 向右，y 向上，z 朝向首页观众。首页摄像机在很远处用长焦俯视（看起来和原来的首页一样）；
+// 潜入时摄像机连续地拉近、降低、转到潜水器左后方，最后平行于潜水器尾部。没有两幅画面拼接。
+let CAMk=0,CAMa=0,HSM=-Math.PI/2;const CM={p:[0,0,0],f:[0,0,-1],r:[1,0,0],u:[0,1,0],foc:1,px:0,py:0};
+const D0=6000;
+function proj(x,y,z){const d0=x-CM.p[0],d1=y-CM.p[1],d2=z-CM.p[2];const zc=d0*CM.f[0]+d1*CM.f[1]+d2*CM.f[2],xc=d0*CM.r[0]+d2*CM.r[2],yc=d0*CM.u[0]+d1*CM.u[1]+d2*CM.u[2];const sc=CM.foc/Math.max(1,zc);return[CM.px+xc*sc,CM.py-yc*sc,zc,sc];}
+const SW={x:0,y:0,z:0},SUBV={psi:0,s:1};
+function chaseParams(){const lens=W*0.9,px=0.75*Math.min(H*0.55,W*(W<560?0.42:0.32)),dist=lens*SUBV.s/px;return{lens,dist,lat:dist*W/(2*lens)};}
+function setCamera(k,ka){CAMk=k;CAMa=ka;const C=chaseParams();const hx=Math.cos(HSM),hz=Math.sin(HSM),lx=hz,lz=-hx;
+const tg=[lerp(0,CF.x+lx*C.lat,k),lerp(0,CF.y,k),lerp(0,CF.z+lz*C.lat,k)];
+const yaw=Math.atan2(-hx,-hz)*ka,pit=lerp(PH,0.1,ka),dist=Math.exp(lerp(Math.log(D0),Math.log(C.dist),k)),foc=Math.exp(lerp(Math.log(D0),Math.log(C.lens),k));
+const cp=Math.cos(pit),sp=Math.sin(pit),cy=Math.cos(yaw),sy=Math.sin(yaw);CM.f=[-sy*cp,-sp,-cy*cp];CM.r=[cy,0,-sy];CM.u=[-sy*sp,cp,-cy*sp];
+CM.p=[tg[0]-CM.f[0]*dist,tg[1]-CM.f[1]*dist,tg[2]-CM.f[2]*dist];CM.foc=foc;CM.px=lerp(CX,W*0.5,k);CM.py=lerp(CY,H*0.5,k);CM.dist=dist;}
+let SPSI=0;
+function V3(p){const x=p[0]+0.12,c=Math.cos(SPSI),s2=Math.sin(SPSI),mx=x*c-p[2]*s2,mz=x*s2+p[2]*c,my=p[1],S=SUBV.s;const q=proj(SW.x+mx*S,SW.y+my*S,SW.z+mz*S);return[q[0],q[1],-(mx*CM.f[0]+my*CM.f[1]+mz*CM.f[2])*lerp(0.6,1,CAMk)];}
+function N3(n){const c=Math.cos(SPSI),s2=Math.sin(SPSI),nx=n[0]*c-n[2]*s2,nz=n[0]*s2+n[2]*c;return-(nx*CM.f[0]+n[1]*CM.f[1]+nz*CM.f[2]);}
+function HV(p){const cp=Math.cos(SP.psi),sp=Math.sin(SP.psi),x=p[0]+0.12,wx=x*cp-p[2]*sp,wz=x*sp+p[2]*cp,wy=p[1];const X=SP.x+wx*SP.s,Y=SP.y-wy*SP.s*CPH+wz*SP.s*K;const q=camPt(X,Y,SUBD);return[q[0],q[1],(wz*CPH+wy*K)*0.6];}
+function HN(n){const cp=Math.cos(SP.psi),sp=Math.sin(SP.psi);return(n[0]*sp+n[2]*cp)*CPH+n[1]*K;}
+let IPSI=-Math.PI/2,ITH=0.08,ISY=0,ICX=0,IS_=300,IPF=1,IDK=1;const D=3.2;
+function IV(p){const cp=Math.cos(IPSI),sp=Math.sin(IPSI),ct=Math.cos(ITH),st=Math.sin(ITH),x=p[0]+0.12,wx=x*cp-p[2]*sp,wz=x*sp+p[2]*cp,wy=p[1];const d=wz*ct+wy*st,v=-wy*ct+wz*st;const k=0.75*lerp(1,D/(D-d),IPF);return[ICX+wx*IS_*k,ISY+v*IS_*k,d*IDK];}
+function IN(n){const cp=Math.cos(IPSI),sp=Math.sin(IPSI);return(n[0]*sp+n[2]*cp)*Math.cos(ITH)+n[1]*Math.sin(ITH);}
+const PILLCSS={position:'absolute',left:'0',top:'0',display:'flex','align-items':'center','justify-content':'center','border-radius':'999px',border:'1px solid rgba(140,150,255,0.9)','backdrop-filter':'blur(14px) saturate(140%)','-webkit-backdrop-filter':'blur(14px) saturate(140%)',color:'#c9ceff','font-weight':'500','text-shadow':'0 0 8px rgba(140,150,255,0.55)','white-space':'nowrap',cursor:'pointer',opacity:'0','pointer-events':'none','user-select':'none'};
+const HPS='0 0 10px rgba(140,150,255,0.55), inset 0 0 8px rgba(140,150,255,0.22)';
+const HBTN=['Projects','Experiments','About','Resume'].map((l,i)=>{const b=document.createElement('div');b.setAttribute('role','button');b.tabIndex=0;b.textContent=l;css(b,PILLCSS);
+css(b,{height:'40px',padding:'0 20px','font-size':'14px',background:'rgba(18,22,40,0.42)','box-shadow':HPS,transition:'transform 700ms cubic-bezier(.22,1,.36,1), opacity 600ms ease, filter 600ms ease'});nav.appendChild(b);return b;});
+const IBTN=['↑ Surface','Projects','Experiments','About','Resume'].map((l,i)=>{const b=document.createElement('div');b.setAttribute('role','button');b.tabIndex=-1;b.textContent=l;const on=i===1;css(b,PILLCSS);
+css(b,{height:'34px',padding:'0 16px','font-size':'13px',background:on?'rgba(140,150,255,0.3)':'rgba(18,22,40,0.5)','box-shadow':on?'0 0 16px rgba(140,150,255,0.8), inset 0 0 10px rgba(200,206,255,0.4)':HPS,color:on?'#eef0ff':'#c9ceff',transition:'transform 380ms cubic-bezier(.34,1.56,.64,1), opacity 200ms ease'});nav.appendChild(b);return b;});
+const PROJ=[{t:'SECC — Accessible Transport App',k:'Capstone · 2026',d:'Helping older adults in Sydney book community transport, with in-app video guidance and a phone-call fallback.',tags:['UX research','Usability testing','Figma']},{t:'DEWS — Disaster Early Warning System',k:'Concept · 2026',d:'An offline-first, bilingual app that helps people prepare for disasters, with step-by-step guides for earthquakes, floods and bushfires.',tags:['Concept','Mobile app']},{t:'More projects surfacing soon',k:'',d:'',tags:[],ghost:true}];
+const CSH='0 0 14px rgba(140,150,255,0.18), inset 0 0 12px rgba(140,150,255,0.08)';
+const cards=PROJ.map(p=>{const el=document.createElement('div');el.setAttribute('role','button');el.tabIndex=-1;
+css(el,{position:'relative',padding:p.ghost?'14px 20px':'18px 20px','border-radius':'16px',border:`1px solid rgba(140,150,255,${p.ghost?0.25:0.5})`,background:p.ghost?'rgba(14,18,30,0.25)':'rgba(14,18,30,0.55)','backdrop-filter':'blur(16px) saturate(130%)','-webkit-backdrop-filter':'blur(16px) saturate(130%)','box-shadow':p.ghost?'none':CSH,transition:'opacity 600ms ease, translate 700ms cubic-bezier(.2,.8,.2,1)',opacity:'0',translate:'0 24px','pointer-events':'none'});
+if(!p.ghost){const k=document.createElement('div');k.textContent=p.k;css(k,{'font-size':'12px',color:'#8f98d8','margin-bottom':'6px'});el.appendChild(k);}
+const t=document.createElement('div');t.textContent=p.t;css(t,{'font-size':p.ghost?'13px':'17px','font-weight':'500',color:p.ghost?'#7f88b8':'#e4e8ff','margin-bottom':p.ghost?'0':'6px'});el.appendChild(t);
+if(p.d){const d=document.createElement('div');d.textContent=p.d;css(d,{'font-size':'13px','line-height':'1.55',color:'#aeb6d8','margin-bottom':'10px'});el.appendChild(d);}
+if(p.tags.length){const tw=document.createElement('div');css(tw,{display:'flex',gap:'6px','flex-wrap':'wrap'});p.tags.forEach(x=>{const s=document.createElement('span');s.textContent=x;css(s,{'font-size':'11px',padding:'3px 9px','border-radius':'999px',border:'1px solid rgba(140,150,255,0.35)',color:'#c9ceff'});tw.appendChild(s);});el.appendChild(tw);}
+center.appendChild(el);return el;});
+const ph=document.createElement('div');css(ph,{position:'absolute',left:'0',right:'0',top:'50%',transform:'translateY(-50%)',padding:'28px 26px','border-radius':'16px',border:'1px solid rgba(140,150,255,0.5)',background:'rgba(14,18,30,0.55)','backdrop-filter':'blur(16px) saturate(130%)','-webkit-backdrop-filter':'blur(16px) saturate(130%)','box-shadow':CSH,transition:'opacity 600ms ease, translate 700ms cubic-bezier(.2,.8,.2,1)',opacity:'0',translate:'0 24px','pointer-events':'none'});
+const phT=document.createElement('div');css(phT,{'font-size':'12px',color:'#8f98d8','margin-bottom':'8px','letter-spacing':'0.02em'});ph.appendChild(phT);
+const phH=document.createElement('div');phH.textContent='Under construction';css(phH,{'font-size':'22px','font-weight':'500',color:'#e4e8ff','margin-bottom':'8px'});ph.appendChild(phH);
+const phD=document.createElement('div');phD.textContent='This part of the sea is still being explored. Check back soon.';css(phD,{'font-size':'13px','line-height':'1.55',color:'#aeb6d8'});ph.appendChild(phD);center.appendChild(ph);
+function showPh(o,name){if(name)phT.textContent=name;css(ph,{opacity:o?'1':'0',translate:o?'0 0':'0 24px'});}
+function showPage(name){if(name==='Projects'){showPh(false);showCards(true);}else{showCards(false);setTimeout(()=>showPh(true,name),150);}}
+function hidePage(){showCards(false);showPh(false);}
+function setActive(name){IBTN.forEach((b,i)=>{if(i===0)return;const on=b.textContent===name;css(b,{background:on?'rgba(140,150,255,0.3)':'rgba(18,22,40,0.5)','box-shadow':on?'0 0 16px rgba(140,150,255,0.8), inset 0 0 10px rgba(200,206,255,0.4)':HPS,color:on?'#eef0ff':'#c9ceff'});});}
+function goPage(name){if(mode!=='inner'||name===PAGE||DASH.t>=0){setIOpen(false);return;}PAGE=name;setActive(name);setIOpen(false);hidePage();DASH.t=0;DASH.shown=false;}
+let subT=0.45,subSpd=1,tr=0,hOpen=false,iOpen=false,hHover=false,closeT=null,BZ=null,cardsShown=false,END=[0,0];
+function build(){dpr=Math.min(devicePixelRatio||1,2);W=wrap.clientWidth;H=wrap.clientHeight;
+for(const[cv,cx]of[[c,ctx],[hc,hx],[ic,ix],[lc,lx],[sc,sx]]){cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);}
+for(const cv of[bc,bc2]){cv.width=Math.ceil(W/2);cv.height=Math.ceil(H/2);}
+SCl=Math.min(1,W/600)*0.35+0.65;AL=70*SCl;const nw=W<700;CX=W*(nw?0.5:0.55);CY=H*(nw?0.58:0.6);RX=Math.min(W*(nw?0.4:0.3),300);RY=Math.min(H*0.27,145,RX*0.48);OX=-W*0.03;OY=-H*0.14;TOP=CY-RY-AL*0.5;Ro=Math.min(RX*1.2,W*0.4);CYo=CY-AL*0.35;
+HS=[];const n=Math.round(Math.min(260,Math.max(140,W*0.36)));
+for(let i=0;i<n;i++){const a=Math.random()*6.283,r=Math.sqrt(Math.random()),m=1-r*r*0.35;const y=CY+Math.sin(a)*r*RY,z=Math.max(0,Math.min(1,(y-(CY-RY))/(2*RY)+R(-.12,.12)));
+HS.push({x:CX+Math.cos(a)*r*RX,y,z,len:R(42,92)*m*SCl*(0.72+0.45*z),w:R(4.8,7.4)*SCl*(0.6+0.55*z),tilt:R(-.18,.18),ph:R(0,6.283),sp:R(.85,1.15),a:new Float32Array(N),push:0,glow:0,hold:0,P:new Float32Array((N+1)*2)});}
+for(const q of HS){q.wx=q.x-CX;q.wz=(q.y-CY)/K;q.hw=q.len/CPH;q.ww=q.w;q.kx=q.x;q.fa=1;}
+HS.sort((a,b)=>a.y-b.y);FD0=Math.hypot(OX,OY);FD1=0;for(const s of HS)FD1=Math.max(FD1,Math.hypot(s.x-OX,s.y-OY));FD1=Math.max(FD1,Math.hypot(CX+Ro-OX,CYo+Ro*K-OY))+20;FSOFT=(FD1-FD0)*0.22;
+const narrow=W<560;IS=[];IF=[];
+
+const s=Math.min(H*0.55,W*(narrow?0.42:0.32));SUB={cx:W,cy:H*0.5,s,r:s*0.36};
+PX=[];minPill=W;const ar=SUB.r+22;IBTN.forEach((b,i)=>{const w=b.offsetWidth||100,dy=(i-2)*42,dx=Math.sqrt(Math.max(0,ar*ar-dy*dy));const x=W-Math.max(dx,22)-w-6,y=SUB.cy+dy-17;PX.push([x,y,w]);minPill=Math.min(minPill,x);css(b,{left:x+'px',top:y+'px'});});
+HBTN.forEach(b=>css(b,narrow?{height:'32px',padding:'0 14px','font-size':'12px'}:{height:'40px',padding:'0 20px','font-size':'14px'}));
+const CL=narrow?W*0.08:W*0.25,CW=Math.max(200,Math.min(narrow?W*0.5:460,minPill-24-CL));css(center,{left:CL+'px',width:CW+'px'});setIOpen(iOpen,true);
+END=[RX*0.2,-Ro*0.05];}
+function setHOpen(o){hOpen=o;const n=HBTN.length;HBTN.forEach((b,i)=>css(b,{'transition-delay':(o?i*90:(n-1-i)*50)+'ms',opacity:o?'1':'0',filter:o?'blur(0px)':'blur(4px)','pointer-events':o?'auto':'none'}));}
+function setIOpen(o,force){if(o===iOpen&&!force)return;iOpen=o;const n=IBTN.length;
+IBTN.forEach((b,i)=>{const[x,y,w]=PX[i]||[0,0,100];const tx=W-SUB.r*0.4-(x+w/2),ty=SUB.cy-(y+17);
+css(b,{'transition-delay':(o?i*90:(n-1-i)*60)+'ms',opacity:o?'1':'0','pointer-events':o?'auto':'none',transform:o?'translate(0,0) scale(1)':`translate(${tx}px,${ty}px) scale(0.3)`});b.tabIndex=o?0:-1;});
+const zl=o?minPill-12:W-SUB.r*1.15,zt=o?SUB.cy-2*42-40:SUB.cy-SUB.r*1.3,zb=o?SUB.cy+2*42+40:SUB.cy+SUB.r*1.3;css(zone,{left:zl+'px',top:zt+'px',width:(W-zl)+'px',height:(zb-zt)+'px',cursor:'pointer'});}
+const hKeep=()=>{clearTimeout(closeT);hHover=true;if(mode==='orbit'&&!hOpen)setHOpen(true);};
+const hLeave=()=>{clearTimeout(closeT);closeT=setTimeout(()=>{hHover=false;if(mode==='orbit')setHOpen(false);},380);};
+hit.addEventListener('pointerenter',()=>{if(OP.sub>0.7||OP.done)hKeep();});hit.addEventListener('pointerleave',hLeave);hit.addEventListener('focus',hKeep);hit.addEventListener('click',hKeep);
+HBTN.forEach(b=>{b.addEventListener('pointerenter',hKeep);b.addEventListener('pointerleave',hLeave);b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('click',()=>dive(b.textContent));b.addEventListener('keydown',e=>{if(e.key==='Enter')dive(b.textContent);});});
+const iKeep=()=>{clearTimeout(closeT);if(mode==='inner')setIOpen(true);};
+const iLeave=()=>{clearTimeout(closeT);closeT=setTimeout(()=>setIOpen(false),300);};
+zone.addEventListener('pointerenter',iKeep);zone.addEventListener('pointerleave',iLeave);zone.addEventListener('focus',iKeep);zone.addEventListener('click',iKeep);
+IBTN.forEach((b,i)=>{b.addEventListener('pointerenter',iKeep);b.addEventListener('pointerleave',iLeave);b.addEventListener('click',()=>{if(i===0)surface();else goPage(b.textContent);});b.addEventListener('keydown',e=>{if(e.key==='Enter'){if(i===0)surface();else goPage(b.textContent);}});});
+function dive(page){if(mode!=='orbit')return;PAGE=page||'Projects';setActive(PAGE);const p0=[SP.wx,SP.wz],h=[Math.cos(SP.psi),Math.sin(SP.psi)],d=Math.hypot(...p0)||1;
+BZ=[p0,[p0[0]+h[0]*d*0.8,p0[1]+h[1]*d*0.8],[END[0],END[1]+Ro*0.95],END.slice()];
+setHOpen(false);hHover=false;mode='dive';tr=0;hit.style.display='none';hint.textContent='';}
+function surface(){if(mode!=='inner'||DASH.t>=0)return;setIOpen(false);hidePage();zone.style.display='none';
+const t0=0.45,p3=[Math.cos(t0)*Ro,Math.sin(t0)*Ro],he=[-Math.sin(t0),Math.cos(t0)];BZ=[END.slice(),[END[0],END[1]-Ro*0.5],[p3[0]-he[0]*Ro*0.6,p3[1]-he[1]*Ro*0.6],p3];
+mode='surface';tr=0;hint.textContent='';}
+function showCards(o){cardsShown=o;cards.forEach((e,i)=>{setTimeout(()=>css(e,{opacity:o?'1':'0',translate:o?'0 0':'0 24px','pointer-events':o?'auto':'none'}),o?i*140:0);e.tabIndex=o?0:-1;});}
+function bz(e){const[a,b,c2,d]=BZ,u=1-e;return[u*u*u*a[0]+3*u*u*e*b[0]+3*u*e*e*c2[0]+e*e*e*d[0],u*u*u*a[1]+3*u*u*e*b[1]+3*u*e*e*c2[1]+e*e*e*d[1],3*u*u*(b[0]-a[0])+6*u*e*(c2[0]-b[0])+3*e*e*(d[0]-c2[0]),3*u*u*(b[1]-a[1])+6*u*e*(c2[1]-b[1])+3*e*e*(d[1]-c2[1])];}
+let camK=0,subE=0;
+function pose(){const base=60*SCl;let lift=0;
+if(mode==='dive'||mode==='surface'){const q=bz(subE);SP.wx=q[0];SP.wz=q[1];if(Math.hypot(q[2],q[3])>1e-3)SP.psi=Math.atan2(q[3],q[2]);if(mode==='surface')lift=Math.sin(Math.PI*subE)*H*0.18;}
+else if(mode==='inner'){SP.wx=END[0];SP.wz=END[1];SP.psi=-Math.PI/2;}
+else{SP.wx=Math.cos(subT)*Ro;SP.wz=Math.sin(subT)*Ro;SP.psi=Math.atan2(Math.cos(subT),-Math.sin(subT));}
+const dp=Math.max(-1,Math.min(1,SP.wz/Ro));SUBV.s=base*(0.78+0.3*(dp+1)/2);
+SW.x=SP.wx;SW.z=SP.wz;SW.y=(AL*0.35+Math.sin(T*1.1)*4+lift)/CPH;
+if(mode==='inner'){const S=SUBV.s,hx=Math.cos(SP.psi),hz=Math.sin(SP.psi),sw=DASH.SI+0.25*DASH.I;
+// 冲刺时潜水器上下、左右晃动；摄像机跟着一个平滑后的点，所以晃动看得见，镜头又跟得住
+const lx=Math.sin(T*2.4)*0.55*S*sw,ly=Math.sin(T*3.3+1)*0.32*S*sw;SW.x+=hz*lx;SW.z+=-hx*lx;SW.y+=ly;
+const r=1-Math.exp(-0.06*FDT);CF.x+=(SW.x-CF.x)*r;CF.y+=(SW.y-CF.y)*r;CF.z+=(SW.z-CF.z)*r;
+SW.x+=hx*DASH.gap;SW.z+=hz*DASH.gap;}else{CF.x=SW.x;CF.y=SW.y;CF.z=SW.z;}
+SPSI=SP.psi+(mode==='inner'?0.12*Math.sin(T*0.33)*(1-DASH.SI)+0.1*Math.cos(T*2.4)*DASH.SI:0);
+// 摄像机跟随的是平滑后的航向，潜水器自己的小摆动不会带着镜头晃
+let dh=(SPSI*0.6+SP.psi*0.4)-HSM;dh=Math.atan2(Math.sin(dh),Math.cos(dh));HSM+=dh*(mode==='orbit'?1:0.08);
+HK+=((hOpen?1.25:1)-HK)*0.06;IK+=((iOpen?1.25:1)-IK)*0.06;}
+function placeSub(){const q=proj(SW.x,SW.y,SW.z);SP.x=q[0];SP.y=q[1];SP.s=SUBV.s*q[3];SP.zc=q[2];
+SUBA=lerp(lerp(0.55,1,smooth(-0.35,0.35,SP.wz/Ro)),1,CAMk)*lerp(HK,IK,CAMk);}
+function scene(g,dt){const k=CAMk;
+g.setTransform(dpr,0,0,dpr,0,0);g.globalCompositeOperation='source-over';g.fillStyle='#05080b';g.fillRect(0,0,W,H);
+beams();g.globalCompositeOperation='lighter';const bA=lerp(1,0.5,k);
+const og=g.createRadialGradient(OX,OY,0,OX,OY,Math.max(W,H)*0.7);og.addColorStop(0,`rgba(150,195,205,${0.3*OP.beam*bA})`);og.addColorStop(0.25,`rgba(110,155,165,${0.1*OP.beam*bA})`);og.addColorStop(0.6,`rgba(100,145,155,${0.03*OP.beam*bA})`);og.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=og;g.fillRect(0,0,W,H);
+{const q=0.5,amp=Math.min(1,OP.beam*1.6)*bA;bx.setTransform(1,0,0,1,0,0);bx.globalCompositeOperation='source-over';bx.clearRect(0,0,bc.width,bc.height);
+bx.setTransform(q,0,0,q,0,0);bx.globalCompositeOperation='lighter';
+for(const b of B){const Lb0=(CY+RY*0.2-OY)/Math.max(0.2,Math.sin(b.a));
+for(const r of b.rays){const a=b.a+r.o*b.cw+0.025*Math.sin(T*r.f+r.p),hw=b.cw*r.w,L=OP.done?Lb0*r.l:Math.max(1,Math.min(Lb0*r.l,FR*1.08)),al=b.cs*r.k*amp*(0.7+0.3*Math.sin(T*r.f*1.9+r.p*2));
+const ex=OX+Math.cos(a)*L,ey=OY+Math.sin(a)*L,gr=bx.createLinearGradient(OX,OY,ex,ey);
+gr.addColorStop(0,`rgba(205,236,242,${al*0.5})`);gr.addColorStop(0.08,`rgba(200,234,242,${al*1.1})`);gr.addColorStop(0.45,`rgba(184,224,234,${al*0.9})`);gr.addColorStop(0.72,`rgba(165,214,226,${al*0.55})`);gr.addColorStop(0.9,`rgba(150,205,215,${al*0.22})`);gr.addColorStop(1,'rgba(150,205,215,0)');
+bx.fillStyle=gr;bx.beginPath();bx.moveTo(OX,OY);bx.lineTo(OX+Math.cos(a-hw)*L,OY+Math.sin(a-hw)*L);bx.lineTo(OX+Math.cos(a+hw)*L,OY+Math.sin(a+hw)*L);bx.fill();}}
+bx2.setTransform(1,0,0,1,0,0);bx2.clearRect(0,0,bc2.width,bc2.height);bx2.filter='blur(1.6px)';bx2.drawImage(bc,0,0);bx2.filter='none';
+g.setTransform(dpr,0,0,dpr,0,0);g.drawImage(bc2,0,0,W,H);}
+g.globalCompositeOperation='source-over';
+// 海底光斑：按透视投影到地面上，镜头越近越淡
+if(k<0.97){const c0=proj(0,0,0),ax=proj(RX*1.3,0,0),az=proj(0,0,RY/K*1.3);if(c0[2]>20&&ax[2]>20&&az[2]>20){const fl=lightAt(CX,CY);
+g.setTransform(dpr*(ax[0]-c0[0]),dpr*(ax[1]-c0[1]),dpr*(az[0]-c0[0]),dpr*(az[1]-c0[1]),dpr*c0[0],dpr*c0[1]);const sg=g.createRadialGradient(0,0,0,0,0,1);
+sg.addColorStop(0,`rgba(${40+fl*36|0},${54+fl*40|0},${58+fl*38|0},${0.9*OP.vil*(1-k)})`);sg.addColorStop(0.65,`rgba(22,32,36,${0.55*OP.vil*(1-k)})`);sg.addColorStop(1,'rgba(5,8,11,0)');g.fillStyle=sg;g.beginPath();g.arc(0,0,1,0,6.283);g.fill();}}
+g.setTransform(dpr,0,0,dpr,0,0);
+// 每根绒毛：从世界坐标投影到屏幕；离镜头太近的变淡、变虚（景深），离焦点远的轻微虚化
+const F=Math.max(1,SP.zc),cosP=Math.cos(lerp(PH,0.1,CAMa)),vis=[];
+const RZ=RY/K;for(const s of HS){let wz=s.wz+DASH.off;if(wz>RZ)wz-=2*RZ;const q=proj(s.wx,0,wz);if(q[2]<4)continue;const L=s.hw*q[3]*cosP;if(q[0]<-L-60||q[0]>W+L+60||q[1]-L>H+60||q[1]<-60)continue;
+s.x=q[0];s.y=q[1];s.zc=q[2];s.len=L;s.w=s.ww*q[3];s.fa=lerp(1,smooth(F*0.22,F*0.6,q[2]),k);
+// 潜水器经过时把身边的绒毛轻轻推开；挡在潜水器前面的绒毛变淡，不遮住它
+if(k>0.02){const dS=Math.hypot(s.wx-SW.x,wz-SW.z),r0=SUBV.s*(2.2+1.6*DASH.SI);if(dS<r0){const f=1-dS/r0,tg=Math.sign(s.x-SP.x||1)*f*(0.55+1.0*DASH.SI)*k;s.push+=(tg-s.push)*Math.min(1,0.05*dt);}
+if(q[2]<SP.zc){const dx=Math.abs(q[0]-SP.x)/(SP.s*1.5);if(dx<1)s.fa*=lerp(1,0.2+0.8*dx,k);}}
+if(s.fa<0.02)continue;
+sway(s,dt,lerp(65,90,k),k<0.5);const qz=q[2]/F;
+s.bl=DASH.I*(qz<1.3?3.5*(1.3-qz)+1:0.6)+(1-k)*(s.z<0.25?2.6:s.z<0.5?1.3:0)+k*(qz<0.85?Math.min(7,(0.85-qz)*14):qz>1.8?Math.min(2.6,(qz-1.8)*2.2):0);vis.push(s);}
+vis.sort((a,b)=>b.zc-a.zc);
+if(!reduce&&Math.random()<0.3*dt&&HB.length<140&&vis.length){const s=vis[(Math.random()*vis.length)|0];HB.push({x:s.wx,y:s.hw*0.85,z:s.wz,r:R(0.6,1.7)*(0.6+0.5*s.z),vy:R(0.25,0.55)/CPH,ph:R(0,6.283),age:0,d:s.z});}
+if(!reduce&&Math.random()<(mode==='surface'?1.2:mode==='dive'?0.5:mode==='inner'?0.15+1.8*DASH.SI:0.1*subSpd)*dt&&HB.length<180){const x=-1.08+0.12,S=SUBV.s;HB.push({x:SW.x+x*Math.cos(SPSI)*S,y:SW.y,z:SW.z+x*Math.sin(SPSI)*S,r:R(0.8,mode==='surface'?2.6:1.5),vy:R(0.3,mode==='surface'?1.2:0.4)/CPH,ph:R(0,6.283),age:0,d:1});}
+const LV=[0,1.3,2.6,4.5,7],lvOf=b=>b<0.65?0:b<1.9?1:b<3.5?2:b<5.7?3:4;
+const back=[],front=[];for(const s of vis)(s.zc>SP.zc?back:front).push(s);
+const layer=(list,order)=>{for(const li of order){let any=false;lx.setTransform(dpr,0,0,dpr,0,0);lx.clearRect(0,0,W,H);for(const s of list)if(lvOf(s.bl)===li){hdraw(lx,s);any=true;}
+if(any){g.filter=LV[li]>0?`blur(${LV[li]}px)`:'none';g.drawImage(lc,0,0,W,H);g.filter='none';}}};
+layer(back,[4,3,2,1,0]);
+renderSub(g,V3,N3,SUBA*(mode==='orbit'?OP.sub:1),lerp(10,22,k),1);
+layer(front,[0,1,2,3,4]);
+g.globalCompositeOperation='lighter';for(let i=HB.length-1;i>=0;i--){const b=HB[i];b.age+=dt;b.z+=DASH.dz;b.vy=Math.min(1.6,b.vy*1.0015);b.y+=b.vy*dt;b.x+=Math.sin(T*2.2+b.ph)*0.2*dt;if(b.y>H*1.5/CPH+200){HB.splice(i,1);continue;}
+const q=proj(b.x,b.y,b.z);if(q[2]<10||q[1]<-30||q[1]>H+30||q[0]<-30||q[0]>W+30){if(q[1]<-30)HB.splice(i,1);continue;}
+const al=Math.min(1,b.age/25)*(0.22+lerp(lightAt(q[0],q[1]),0.4,k)*0.55)*(0.55+0.45*b.d)*OP.vil*smooth(F*0.2,F*0.5,q[2]);g.fillStyle=`rgba(210,236,240,${Math.min(0.85,al)})`;g.beginPath();g.arc(q[0],q[1],Math.min(14,b.r*Math.max(1,q[3]*0.7)),0,6.283);g.fill();}
+g.setTransform(dpr,0,0,dpr,0,0);g.globalCompositeOperation='source-over';}
+let last=performance.now();
+// 右下提示：先邀请探索，5 秒后换成导航提示，两句轮流淡入淡出
+const TOUCH=matchMedia('(hover: none)').matches,HINTS=TOUCH?['Tap around to explore','Tap the submersible to navigate']:['Move your mouse around to explore','Catch the submersible to navigate'];
+let hintI=0,hintT=0;function setOrbitHint(){hintI=0;hintT=0;hint.textContent=HINTS[0];if(OP.done)hint.style.opacity='1';}
+function tickHint(dt){if(mode!=='orbit'||!OP.done)return;hintT+=dt/60;if(hintT>5){hintT=0;hintI=(hintI+1)%HINTS.length;hint.style.opacity='0';setTimeout(()=>{hint.textContent=HINTS[hintI];if(mode==='orbit')hint.style.opacity='1';},650);}}
+setOrbitHint();
+const label=document.querySelector('#wrap>div');[label,hint].forEach(el=>{el.style.opacity=reduce?'1':'0';el.style.transition='opacity 800ms ease';});
+function frame(now){const dt=Math.min(2.2,(now-last)/16.67);last=now;FDT=dt;if(!reduce)T+=dt/60;
+svx+=(rvx-svx)*0.2;rvx=0;spd=Math.abs(svx);if(!act)svx*=0.8;tickHint(dt);
+if(!OP.done){IDT=dt/60;introT+=IDT;FR=lerp(FD0,FD1+FSOFT,eIO((introT-F0)/(F1-F0)));OP.beam=smooth(F0,F0+0.5,introT);OP.vil=smooth(F0+0.5,F1,introT);
+{const sg2=smooth(0,1,(FR-Math.hypot(SP.x-OX,SP.y-OY)+FSOFT*0.3)/FSOFT);OP.sub=Math.min(1,Math.max(OP.sub+IDT*sg2*(0.7+3.2*(Math.min(1,lightAt(SP.x,SP.y))||0)),smooth(END_T-0.45,END_T,introT)));}
+if(introT>END_T){OP.done=true;OP.beam=OP.vil=OP.sub=1;label.style.opacity='1';hint.style.opacity='1';}}
+{const P=2*RY/K;if(DASH.t>=0){const h=dt/60,Tm=2.0,w=3.3;DASH.t+=h;const p=Math.min(1,DASH.t/Tm);
+// 潜水器自己先加速冲出去（2 秒内前进一整圈），摄像机像有弹性一样在后面追；潜水器减速后摄像机追上，潜水器回到屏幕右边
+DASH.sub=P*eIO(p);DASH.v+=(w*w*(DASH.sub-DASH.cam)-2*w*DASH.v)*h;DASH.cam+=DASH.v*h;DASH.gap=DASH.sub-DASH.cam;
+DASH.SI=Math.sin(Math.PI*p);DASH.I=Math.min(1,Math.abs(DASH.v)/(P*0.9));DASH.off=((DASH.cam%P)+P)%P;
+if(p>0.8&&!DASH.shown){DASH.shown=true;showPage(PAGE);}
+if(p>=1&&Math.abs(DASH.gap)<1.5&&Math.abs(DASH.v)<6){DASH.t=-1;DASH.off=0;DASH.I=0;DASH.SI=0;DASH.sub=DASH.cam=DASH.v=DASH.gap=0;}}
+DASH.dz=DASH.off-DASH.prev;if(DASH.dz>P/2)DASH.dz-=P;if(DASH.dz<-P/2)DASH.dz+=P;DASH.prev=DASH.off;}
+PROP+=dt/60*5*(1+8*Math.max(DASH.SI,DASH.I*0.6));
+if(mode==='orbit'){subSpd+=((hHover||hOpen?0:1)-subSpd)*0.05*dt;if(!reduce)subT+=subSpd*(6.283/(40*60))*dt;}
+let handoff=0;
+if(mode==='dive'){tr+=dt/(reduce?20:300);subE=eIO(tr/0.85);camK=eIO((tr-0.1)/0.9);
+if(tr>0.9&&!cardsShown){cardsShown=true;showPage(PAGE);}
+if(tr>=1){mode='inner';camK=1;zone.style.display='';hint.textContent=(TOUCH?'Tap the submersible on the right → ↑ Surface to go back':'Hover the submersible on the right → ↑ Surface to go back');}}
+else if(mode==='surface'){tr+=dt/(reduce?20:300);subE=eIO((tr-0.04)/0.96);camK=1-eIO(tr/0.92);
+if(tr>=1){mode='orbit';camK=0;subT=0.45;subSpd=0.4;hit.style.display='';setOrbitHint();}}
+else if(mode==='inner'){camK=1;}else camK=0;
+pose();
+setCamera(camK,smooth(0.2,1,camK));placeSub();
+if(mode==='orbit'){const hs=SP.s;hit.style.left=(SP.x-hs*1.2)+'px';hit.style.top=(SP.y-hs*0.75)+'px';hit.style.width=(hs*2.4)+'px';hit.style.height=(hs*1.5)+'px';
+const nw=W<700,ws=HBTN.map(b=>b.offsetWidth||110),ph=nw?32:40,n=HBTN.length;
+// 气泡导航：在潜水器上方半圈排成弧形（像一串气泡围着潜水器），靠近屏幕边缘时整组往里转，不挡绒毛
+const lean=Math.max(-1,Math.min(1,(W*0.5-SP.x)/(W*0.5))),tc=-Math.PI/2+lean*0.45,span=Math.PI*0.78;
+const r=hs*0.9+(nw?16:22),rx=r+(nw?52:72),ry=r+(nw?22:28);
+const pos=HBTN.map((b,i)=>{const a=tc-span/2+span*(i/(n-1));return[SP.x+Math.cos(a)*rx-ws[i]/2,SP.y+Math.sin(a)*ry-ph/2];});
+let mnx=Infinity,mxx=-Infinity,mny=Infinity;pos.forEach((q,i)=>{mnx=Math.min(mnx,q[0]);mxx=Math.max(mxx,q[0]+ws[i]);mny=Math.min(mny,q[1]);});
+const sx2=mnx<10?10-mnx:(mxx>W-10?W-10-mxx:0),sy2=mny<34?34-mny:0;
+HBTN.forEach((b,i)=>{const x=pos[i][0]+sx2,y=pos[i][1]+sy2,dx=SP.x-(x+ws[i]/2),dy=SP.y-(y+ph/2);
+css(b,{left:x+'px',top:y+'px',transform:hOpen?'translate(0,0) scale(1)':`translate(${dx*0.5}px,${dy*0.5}px) scale(0.6)`});});}
+scene(ctx,dt);
+ctx.setTransform(dpr,0,0,dpr,0,0);
+const vg=ctx.createRadialGradient(W*0.5,H*0.5,Math.min(W,H)*0.32,W*0.5,H*0.5,Math.max(W,H)*0.78);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,0.44)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+requestAnimationFrame(frame);}
+build();new ResizeObserver(()=>build()).observe(wrap);requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
