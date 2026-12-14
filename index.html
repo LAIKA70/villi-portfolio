@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Designing my new portfolio</title>
 <style>
-html,body{margin:0;height:100%;background:#05080b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
+html,body{margin:0;height:100%;overflow:hidden;background:#05080b;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
+#wrap{height:100vh;height:100dvh;}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
 </style>
 </head>
 <body>
 <h2 class="sr-only">Version 52: 2D villi scene; the submersible turns away from the viewer and drives into the villi, the camera holds then chases from behind, and the projects view shows the submersible from the rear, left half at the right edge.</h2>
-<div id="wrap" style="position:relative;width:100%;height:100vh;overflow:hidden;background:#05080b;touch-action:none;">
+<div id="wrap" style="position:relative;width:100%;overflow:hidden;background:#05080b;touch-action:none;">
 <canvas id="c" style="position:absolute;inset:0;width:100%;height:100%;display:block;"></canvas>
 <div style="position:absolute;left:14px;top:10px;font-size:12px;color:#9fb2b7;pointer-events:none;z-index:6;">Designing my new portfolio · work in progress</div>
 <div id="center" style="position:absolute;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:14px;z-index:2;"></div>
@@ -27,6 +28,8 @@ const mk=()=>{const cv=document.createElement('canvas');return[cv,cv.getContext(
 const[hc,hx]=mk(),[ic,ix]=mk(),[lc,lx]=mk(),[sc,sx]=mk(),[bc,bx]=mk(),[bc2,bx2]=mk();
 const center=document.getElementById('center'),hit=document.getElementById('hit'),zone=document.getElementById('zone'),nav=document.getElementById('nav'),hint=document.getElementById('hint');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// 手机（触屏）画布分辨率上限 1.5；如果实际帧率太低，自动再降一档（只改清晰度，不重新生成绒毛）
+let DPRMAX=Math.min(devicePixelRatio||1,matchMedia('(hover: none)').matches?1.5:2),ftA=0,ftN=0;
 const R=(a,b)=>a+Math.random()*(b-a);let HK=1,SUBA=1,IK=1,PROP=0,FDT=1;
 // 冲刺：在作品页点别的页面按钮时，潜水器加速 2 秒再减速；绒毛从身边掠过（世界往后流动一整圈，结束时刚好回到原位）
 const DASH={t:-1,off:0,prev:0,I:0,SI:0,sub:0,cam:0,v:0,gap:0};const CF={x:0,y:0,z:0};let PAGE='Projects';
@@ -135,22 +138,39 @@ const CSH='0 0 14px rgba(140,150,255,0.18), inset 0 0 12px rgba(140,150,255,0.08
 const cards=PROJ.map(p=>{const el=document.createElement('div');el.setAttribute('role','button');el.tabIndex=-1;
 css(el,{position:'relative',padding:p.ghost?'14px 20px':'18px 20px','border-radius':'16px',border:`1px solid rgba(140,150,255,${p.ghost?0.25:0.5})`,background:p.ghost?'rgba(14,18,30,0.25)':'rgba(14,18,30,0.55)','backdrop-filter':'blur(16px) saturate(130%)','-webkit-backdrop-filter':'blur(16px) saturate(130%)','box-shadow':p.ghost?'none':CSH,transition:'opacity 600ms ease, translate 700ms cubic-bezier(.2,.8,.2,1)',opacity:'0',translate:'0 24px','pointer-events':'none'});
 if(!p.ghost){const k=document.createElement('div');k.textContent=p.k;css(k,{'font-size':'12px',color:'#8f98d8','margin-bottom':'6px'});el.appendChild(k);}
-const t=document.createElement('div');t.textContent=p.t;css(t,{'font-size':p.ghost?'13px':'17px','font-weight':'500',color:p.ghost?'#7f88b8':'#e4e8ff','margin-bottom':p.ghost?'0':'6px'});el.appendChild(t);
-if(p.d){const d=document.createElement('div');d.textContent=p.d;css(d,{'font-size':'13px','line-height':'1.55',color:'#aeb6d8','margin-bottom':'10px'});el.appendChild(d);}
+el._k=el.firstChild;const t=document.createElement('div');el._t=t;t.textContent=p.t;css(t,{'font-size':p.ghost?'13px':'17px','font-weight':'500',color:p.ghost?'#7f88b8':'#e4e8ff','margin-bottom':p.ghost?'0':'6px'});el.appendChild(t);
+if(p.d){const d=document.createElement('div');el._d=d;d.textContent=p.d;css(d,{'font-size':'13px','line-height':'1.55',color:'#aeb6d8','margin-bottom':'10px'});el.appendChild(d);}
 if(p.tags.length){const tw=document.createElement('div');css(tw,{display:'flex',gap:'6px','flex-wrap':'wrap'});p.tags.forEach(x=>{const s=document.createElement('span');s.textContent=x;css(s,{'font-size':'11px',padding:'3px 9px','border-radius':'999px',border:'1px solid rgba(140,150,255,0.35)',color:'#c9ceff'});tw.appendChild(s);});el.appendChild(tw);}
 center.appendChild(el);return el;});
-const ph=document.createElement('div');css(ph,{position:'absolute',left:'0',right:'0',top:'50%',transform:'translateY(-50%)',padding:'28px 26px','border-radius':'16px',border:'1px solid rgba(140,150,255,0.5)',background:'rgba(14,18,30,0.55)','backdrop-filter':'blur(16px) saturate(130%)','-webkit-backdrop-filter':'blur(16px) saturate(130%)','box-shadow':CSH,transition:'opacity 600ms ease, translate 700ms cubic-bezier(.2,.8,.2,1)',opacity:'0',translate:'0 24px','pointer-events':'none'});
+const phWrap=document.createElement('div');css(phWrap,{position:'absolute',left:'0',right:'0',top:'50%',transform:'translateY(-50%)','pointer-events':'none'});
+const ph=document.createElement('div');css(ph,{position:'relative',padding:'28px 26px','border-radius':'16px',border:'1px solid rgba(140,150,255,0.5)',background:'rgba(14,18,30,0.55)','backdrop-filter':'blur(16px) saturate(130%)','-webkit-backdrop-filter':'blur(16px) saturate(130%)','box-shadow':CSH,transition:'opacity 600ms ease, translate 700ms cubic-bezier(.2,.8,.2,1)',opacity:'0',translate:'0 24px','pointer-events':'none'});
 const phT=document.createElement('div');css(phT,{'font-size':'12px',color:'#8f98d8','margin-bottom':'8px','letter-spacing':'0.02em'});ph.appendChild(phT);
 const phH=document.createElement('div');phH.textContent='Under construction';css(phH,{'font-size':'22px','font-weight':'500',color:'#e4e8ff','margin-bottom':'8px'});ph.appendChild(phH);
-const phD=document.createElement('div');phD.textContent='This part of the sea is still being explored. Check back soon.';css(phD,{'font-size':'13px','line-height':'1.55',color:'#aeb6d8'});ph.appendChild(phD);center.appendChild(ph);
+const phD=document.createElement('div');phD.textContent='This part of the sea is still being explored. Check back soon.';css(phD,{'font-size':'13px','line-height':'1.55',color:'#aeb6d8'});ph.appendChild(phD);phWrap.appendChild(ph);center.appendChild(phWrap);
 function showPh(o,name){if(name)phT.textContent=name;css(ph,{opacity:o?'1':'0',translate:o?'0 0':'0 24px'});}
 function showPage(name){if(name==='Projects'){showPh(false);showCards(true);}else{showCards(false);setTimeout(()=>showPh(true,name),150);}}
 function hidePage(){showCards(false);showPh(false);}
 function setActive(name){IBTN.forEach((b,i)=>{if(i===0)return;const on=b.textContent===name;css(b,{background:on?'rgba(140,150,255,0.3)':'rgba(18,22,40,0.5)','box-shadow':on?'0 0 16px rgba(140,150,255,0.8), inset 0 0 10px rgba(200,206,255,0.4)':HPS,color:on?'#eef0ff':'#c9ceff'});});}
-function goPage(name){if(mode!=='inner'||name===PAGE||DASH.t>=0){setIOpen(false);return;}PAGE=name;setActive(name);setIOpen(false);hidePage();DASH.t=0;DASH.shown=false;}
+// 切页卡片（第 61 版）：潜水器冲刺时，当前卡片朝镜头扑面而来、放大、变模糊、消失；潜水器减速时，新卡片从远处（画面中心的消失点）由小变大飞到原位
+const TRN='opacity 600ms ease, translate 700ms cubic-bezier(.2,.8,.2,1)';let FLY=null;
+const pageEls=n=>n==='Projects'?cards:[ph];
+function flyOrigin(e){const r=e.getBoundingClientRect(),w=wrap.getBoundingClientRect();css(e,{'transform-origin':`${W*0.5-(r.left-w.left)}px ${H*0.48-(r.top-w.top)}px`,'will-change':'transform, filter, opacity'});}
+function flyFix(e){css(e,{transition:'none','pointer-events':'none'});e.tabIndex=-1;}
+function flySwap(){FLY.out.forEach(e=>{css(e,{opacity:'0',translate:'0 24px',transform:'none',filter:'none','will-change':'auto'});});
+if(PAGE!=='Projects')phT.textContent=PAGE;cardsShown=PAGE==='Projects';
+FLY.inn.forEach(e=>{flyFix(e);css(e,{translate:'0 0',transform:'none',filter:'none',opacity:'0'});});void center.offsetWidth;FLY.inn.forEach(e=>{flyOrigin(e);css(e,{transform:'scale(0.11)'});});FLY.sw=true;}
+function flyTick(p){const cl=x=>Math.max(0,Math.min(1,x));
+if(!FLY.sw){const a=cl(p/0.4);FLY.out.forEach((e,i)=>{const ai=cl(a*1.15-i*0.06),q=ai*ai,s=reduce?1:1/lerp(1,0.22,q);css(e,{transform:`scale(${s.toFixed(4)})`,filter:`blur(${reduce?0:(q*18).toFixed(2)}px)`,opacity:(1-smooth(0.25,1,ai)).toFixed(3)});});if(a>=1)flySwap();}
+else{const b=(p-0.5)/0.5;FLY.inn.forEach((e,i)=>{const bi=cl(b*1.12-i*0.06),eb=1-Math.pow(1-bi,3),s=reduce?1:1/lerp(9,1,eb);css(e,{transform:`scale(${s.toFixed(4)})`,filter:`blur(${reduce?0:((1-eb)*6).toFixed(2)}px)`,opacity:smooth(0,0.28,bi).toFixed(3)});});}}
+function flyEnd(){if(!FLY)return;if(!FLY.sw)flySwap();const P=PAGE==='Projects';FLY.inn.forEach(e=>{css(e,{transform:'none',filter:'none',opacity:'1','will-change':'auto','pointer-events':P?'auto':'none'});e.tabIndex=P?0:-1;});
+const els=FLY.out.concat(FLY.inn);FLY=null;requestAnimationFrame(()=>els.forEach(e=>css(e,{transition:TRN})));}
+function goPage(name){if(mode!=='inner'||name===PAGE||DASH.t>=0){setIOpen(false);return;}const from=PAGE;PAGE=name;setActive(name);setIOpen(false);
+FLY={out:pageEls(from),inn:pageEls(name),sw:false};FLY.out.forEach(e=>{flyFix(e);flyOrigin(e);});DASH.t=0;}
+// 手机：点潜水器时按钮刚冒出来，同一次点击不能直接落到按钮上（以前会误触 Surface 或别的页面）
+let navAt=0;const ghost=()=>matchMedia('(hover: none)').matches&&performance.now()-navAt<400;
 let subT=0.45,subSpd=1,tr=0,hOpen=false,iOpen=false,hHover=false,closeT=null,BZ=null,cardsShown=false,END=[0,0];
-function build(){dpr=Math.min(devicePixelRatio||1,2);W=wrap.clientWidth;H=wrap.clientHeight;
-for(const[cv,cx]of[[c,ctx],[hc,hx],[ic,ix],[lc,lx],[sc,sx]]){cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);}
+function resizeCanvases(){dpr=DPRMAX;for(const[cv,cx]of[[c,ctx],[hc,hx],[ic,ix],[lc,lx],[sc,sx]]){cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);}}
+function build(){W=wrap.clientWidth;H=wrap.clientHeight;resizeCanvases();
 for(const cv of[bc,bc2]){cv.width=Math.ceil(W/2);cv.height=Math.ceil(H/2);}
 SCl=Math.min(1,W/600)*0.35+0.65;AL=70*SCl;const nw=W<700;CX=W*(nw?0.5:0.55);CY=H*(nw?0.58:0.6);RX=Math.min(W*(nw?0.4:0.3),300);RY=Math.min(H*0.27,145,RX*0.48);OX=-W*0.03;OY=-H*0.14;TOP=CY-RY-AL*0.5;Ro=Math.min(RX*1.2,W*0.4);CYo=CY-AL*0.35;
 HS=[];const n=Math.round(Math.min(260,Math.max(140,W*0.36)));
@@ -163,21 +183,26 @@ const narrow=W<560;IS=[];IF=[];
 const s=Math.min(H*0.55,W*(narrow?0.42:0.32));SUB={cx:W,cy:H*0.5,s,r:s*0.36};
 PX=[];minPill=W;const ar=SUB.r+22;IBTN.forEach((b,i)=>{const w=b.offsetWidth||100,dy=(i-2)*42,dx=Math.sqrt(Math.max(0,ar*ar-dy*dy));const x=W-Math.max(dx,22)-w-6,y=SUB.cy+dy-17;PX.push([x,y,w]);minPill=Math.min(minPill,x);css(b,{left:x+'px',top:y+'px'});});
 HBTN.forEach(b=>css(b,narrow?{height:'32px',padding:'0 14px','font-size':'12px'}:{height:'40px',padding:'0 20px','font-size':'14px'}));
-const CL=narrow?W*0.08:W*0.25,CW=Math.max(200,Math.min(narrow?W*0.5:460,minPill-24-CL));css(center,{left:CL+'px',width:CW+'px'});setIOpen(iOpen,true);
+// 手机：内容区加宽到潜水器左边，上下让开左上标签和右下提示；卡片改紧凑（小一号字、描述最多 3 行）
+const CL=narrow?14:W*0.25,CW=narrow?Math.max(200,W-14-SUB.r*1.55):Math.max(200,Math.min(460,minPill-24-CL));css(center,{left:CL+'px',width:CW+'px',top:narrow?'34px':'0',bottom:narrow?'30px':'0',gap:narrow?'10px':'14px'});
+cards.forEach((e,i)=>{const g=PROJ[i].ghost;css(e,{padding:g?(narrow?'10px 14px':'14px 20px'):(narrow?'13px 15px':'18px 20px')});if(e._t)css(e._t,{'font-size':g?(narrow?'12px':'13px'):(narrow?'15px':'17px')});
+if(e._d)css(e._d,{'font-size':narrow?'12px':'13px','line-height':narrow?'1.5':'1.55',display:narrow?'-webkit-box':'block','-webkit-line-clamp':narrow?'3':'unset','-webkit-box-orient':'vertical',overflow:'hidden','margin-bottom':narrow?'8px':'10px'});});
+css(ph,{padding:narrow?'20px 18px':'28px 26px'});css(phH,{'font-size':narrow?'19px':'22px'});setIOpen(iOpen,true);
 END=[RX*0.2,-Ro*0.05];}
-function setHOpen(o){hOpen=o;const n=HBTN.length;HBTN.forEach((b,i)=>css(b,{'transition-delay':(o?i*90:(n-1-i)*50)+'ms',opacity:o?'1':'0',filter:o?'blur(0px)':'blur(4px)','pointer-events':o?'auto':'none'}));}
-function setIOpen(o,force){if(o===iOpen&&!force)return;iOpen=o;const n=IBTN.length;
+function setHOpen(o){if(o&&!hOpen)navAt=performance.now();hOpen=o;const n=HBTN.length;HBTN.forEach((b,i)=>css(b,{'transition-delay':(o?i*90:(n-1-i)*50)+'ms',opacity:o?'1':'0',filter:o?'blur(0px)':'blur(4px)','pointer-events':o?'auto':'none'}));}
+function setIOpen(o,force){if(o===iOpen&&!force)return;if(o&&!iOpen)navAt=performance.now();iOpen=o;const n=IBTN.length;
 IBTN.forEach((b,i)=>{const[x,y,w]=PX[i]||[0,0,100];const tx=W-SUB.r*0.4-(x+w/2),ty=SUB.cy-(y+17);
 css(b,{'transition-delay':(o?i*90:(n-1-i)*60)+'ms',opacity:o?'1':'0','pointer-events':o?'auto':'none',transform:o?'translate(0,0) scale(1)':`translate(${tx}px,${ty}px) scale(0.3)`});b.tabIndex=o?0:-1;});
 const zl=o?minPill-12:W-SUB.r*1.15,zt=o?SUB.cy-2*42-40:SUB.cy-SUB.r*1.3,zb=o?SUB.cy+2*42+40:SUB.cy+SUB.r*1.3;css(zone,{left:zl+'px',top:zt+'px',width:(W-zl)+'px',height:(zb-zt)+'px',cursor:'pointer'});}
 const hKeep=()=>{clearTimeout(closeT);hHover=true;if(mode==='orbit'&&!hOpen)setHOpen(true);};
-const hLeave=()=>{clearTimeout(closeT);closeT=setTimeout(()=>{hHover=false;if(mode==='orbit')setHOpen(false);},380);};
+const hLeave=e=>{if(e&&e.pointerType==='touch')return;clearTimeout(closeT);closeT=setTimeout(()=>{hHover=false;if(mode==='orbit')setHOpen(false);},380);};
 hit.addEventListener('pointerenter',()=>{if(OP.sub>0.7||OP.done)hKeep();});hit.addEventListener('pointerleave',hLeave);hit.addEventListener('focus',hKeep);hit.addEventListener('click',hKeep);
-HBTN.forEach(b=>{b.addEventListener('pointerenter',hKeep);b.addEventListener('pointerleave',hLeave);b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('click',()=>dive(b.textContent));b.addEventListener('keydown',e=>{if(e.key==='Enter')dive(b.textContent);});});
+HBTN.forEach(b=>{b.addEventListener('pointerenter',hKeep);b.addEventListener('pointerleave',hLeave);b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('click',()=>{if(!ghost())dive(b.textContent);});b.addEventListener('keydown',e=>{if(e.key==='Enter')dive(b.textContent);});});
 const iKeep=()=>{clearTimeout(closeT);if(mode==='inner')setIOpen(true);};
-const iLeave=()=>{clearTimeout(closeT);closeT=setTimeout(()=>setIOpen(false),300);};
+const iLeave=e=>{if(e&&e.pointerType==='touch')return;clearTimeout(closeT);closeT=setTimeout(()=>setIOpen(false),300);};
+wrap.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'||(e.target!==c&&e.target!==wrap&&e.target!==center))return;clearTimeout(closeT);if(mode==='orbit'&&hOpen){hHover=false;setHOpen(false);}if(iOpen)setIOpen(false);});
 zone.addEventListener('pointerenter',iKeep);zone.addEventListener('pointerleave',iLeave);zone.addEventListener('focus',iKeep);zone.addEventListener('click',iKeep);
-IBTN.forEach((b,i)=>{b.addEventListener('pointerenter',iKeep);b.addEventListener('pointerleave',iLeave);b.addEventListener('click',()=>{if(i===0)surface();else goPage(b.textContent);});b.addEventListener('keydown',e=>{if(e.key==='Enter'){if(i===0)surface();else goPage(b.textContent);}});});
+IBTN.forEach((b,i)=>{b.addEventListener('pointerenter',iKeep);b.addEventListener('pointerleave',iLeave);b.addEventListener('click',()=>{if(ghost())return;if(i===0)surface();else goPage(b.textContent);});b.addEventListener('keydown',e=>{if(e.key==='Enter'){if(i===0)surface();else goPage(b.textContent);}});});
 function dive(page){if(mode!=='orbit')return;PAGE=page||'Projects';setActive(PAGE);const p0=[SP.wx,SP.wz],h=[Math.cos(SP.psi),Math.sin(SP.psi)],d=Math.hypot(...p0)||1;
 BZ=[p0,[p0[0]+h[0]*d*0.8,p0[1]+h[1]*d*0.8],[END[0],END[1]+Ro*0.95],END.slice()];
 setHOpen(false);hHover=false;mode='dive';tr=0;hit.style.display='none';hint.textContent='';}
@@ -254,25 +279,26 @@ let hintI=0,hintT=0;function setOrbitHint(){hintI=0;hintT=0;hint.textContent=HIN
 function tickHint(dt){if(mode!=='orbit'||!OP.done)return;hintT+=dt/60;if(hintT>5){hintT=0;hintI=(hintI+1)%HINTS.length;hint.style.opacity='0';setTimeout(()=>{hint.textContent=HINTS[hintI];if(mode==='orbit')hint.style.opacity='1';},650);}}
 setOrbitHint();
 const label=document.querySelector('#wrap>div');[label,hint].forEach(el=>{el.style.opacity=reduce?'1':'0';el.style.transition='opacity 800ms ease';});
-function frame(now){const dt=Math.min(2.2,(now-last)/16.67);last=now;FDT=dt;if(!reduce)T+=dt/60;
+function frame(now){const ms=now-last,dt=Math.min(2.2,ms/16.67),rdt=Math.min(6,ms/16.67);last=now;FDT=dt;
+if(OP.done&&DPRMAX>1&&ms<500){ftA+=ms;if(++ftN>=90){if(ftA/ftN>30){DPRMAX=Math.max(1,DPRMAX-0.5);resizeCanvases();}ftA=0;ftN=0;}}if(!reduce)T+=dt/60;
 svx+=(rvx-svx)*0.2;rvx=0;spd=Math.abs(svx);if(!act)svx*=0.8;tickHint(dt);
-if(!OP.done){IDT=dt/60;introT+=IDT;FR=lerp(FD0,FD1+FSOFT,eIO((introT-F0)/(F1-F0)));OP.beam=smooth(F0,F0+0.5,introT);OP.vil=smooth(F0+0.5,F1,introT);
+if(!OP.done){IDT=rdt/60;introT+=IDT;FR=lerp(FD0,FD1+FSOFT,eIO((introT-F0)/(F1-F0)));OP.beam=smooth(F0,F0+0.5,introT);OP.vil=smooth(F0+0.5,F1,introT);
 {const sg2=smooth(0,1,(FR-Math.hypot(SP.x-OX,SP.y-OY)+FSOFT*0.3)/FSOFT);OP.sub=Math.min(1,Math.max(OP.sub+IDT*sg2*(0.7+3.2*(Math.min(1,lightAt(SP.x,SP.y))||0)),smooth(END_T-0.45,END_T,introT)));}
 if(introT>END_T){OP.done=true;OP.beam=OP.vil=OP.sub=1;label.style.opacity='1';hint.style.opacity='1';}}
-{const P=2*RY/K;if(DASH.t>=0){const h=dt/60,Tm=2.0,w=3.3;DASH.t+=h;const p=Math.min(1,DASH.t/Tm);
+{const P=2*RY/K;if(DASH.t>=0){const h=rdt/60,Tm=2.0,w=3.3;DASH.t+=h;const p=Math.min(1,DASH.t/Tm);
 // 潜水器自己先加速冲出去（2 秒内前进一整圈），摄像机像有弹性一样在后面追；潜水器减速后摄像机追上，潜水器回到屏幕右边
 DASH.sub=P*eIO(p);DASH.v+=(w*w*(DASH.sub-DASH.cam)-2*w*DASH.v)*h;DASH.cam+=DASH.v*h;DASH.gap=DASH.sub-DASH.cam;
 DASH.SI=Math.sin(Math.PI*p);DASH.I=Math.min(1,Math.abs(DASH.v)/(P*0.9));DASH.off=((DASH.cam%P)+P)%P;
-if(p>0.8&&!DASH.shown){DASH.shown=true;showPage(PAGE);}
-if(p>=1&&Math.abs(DASH.gap)<1.5&&Math.abs(DASH.v)<6){DASH.t=-1;DASH.off=0;DASH.I=0;DASH.SI=0;DASH.sub=DASH.cam=DASH.v=DASH.gap=0;}}
+if(FLY)flyTick(p);
+if(p>=1&&Math.abs(DASH.gap)<1.5&&Math.abs(DASH.v)<6){flyEnd();DASH.t=-1;DASH.off=0;DASH.I=0;DASH.SI=0;DASH.sub=DASH.cam=DASH.v=DASH.gap=0;}}
 DASH.dz=DASH.off-DASH.prev;if(DASH.dz>P/2)DASH.dz-=P;if(DASH.dz<-P/2)DASH.dz+=P;DASH.prev=DASH.off;}
 PROP+=dt/60*5*(1+8*Math.max(DASH.SI,DASH.I*0.6));
 if(mode==='orbit'){subSpd+=((hHover||hOpen?0:1)-subSpd)*0.05*dt;if(!reduce)subT+=subSpd*(6.283/(40*60))*dt;}
 let handoff=0;
-if(mode==='dive'){tr+=dt/(reduce?20:300);subE=eIO(tr/0.85);camK=eIO((tr-0.1)/0.9);
+if(mode==='dive'){tr+=rdt/(reduce?20:300);subE=eIO(tr/0.85);camK=eIO((tr-0.1)/0.9);
 if(tr>0.9&&!cardsShown){cardsShown=true;showPage(PAGE);}
 if(tr>=1){mode='inner';camK=1;zone.style.display='';hint.textContent=(TOUCH?'Tap the submersible on the right → ↑ Surface to go back':'Hover the submersible on the right → ↑ Surface to go back');}}
-else if(mode==='surface'){tr+=dt/(reduce?20:300);subE=eIO((tr-0.04)/0.96);camK=1-eIO(tr/0.92);
+else if(mode==='surface'){tr+=rdt/(reduce?20:300);subE=eIO((tr-0.04)/0.96);camK=1-eIO(tr/0.92);
 if(tr>=1){mode='orbit';camK=0;subT=0.45;subSpd=0.4;hit.style.display='';setOrbitHint();}}
 else if(mode==='inner'){camK=1;}else camK=0;
 pose();
