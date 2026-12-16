@@ -9,9 +9,46 @@ html,body{margin:0;height:100%;overflow:hidden;background:#05080b;font-family:-a
 #wrap{height:100vh;height:100dvh;}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
 </style>
+<style>
+#detail{position:absolute;inset:0;z-index:9;display:none;}
+#detail.on{display:block;}
+#dt-back{position:absolute;inset:0;background:rgba(2,4,8,0);transition:background 600ms ease;}
+#detail.open #dt-back{background:rgba(2,4,8,0.6);}
+#dt-card{position:absolute;overflow:hidden;border-radius:16px;border:1px solid rgba(140,150,255,0.5);background:#090c16;box-shadow:0 0 30px rgba(140,150,255,0.22),inset 0 0 16px rgba(140,150,255,0.08);transition:left 700ms cubic-bezier(.2,.8,.2,1),top 700ms cubic-bezier(.2,.8,.2,1),width 700ms cubic-bezier(.2,.8,.2,1),height 700ms cubic-bezier(.2,.8,.2,1),border-radius 700ms ease;}
+#dt-scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;opacity:0;transition:opacity 500ms ease;scrollbar-width:thin;scrollbar-color:rgba(140,150,255,0.35) transparent;}
+#dt-card.ready #dt-scroll{opacity:1;}
+#dt-in{max-width:680px;margin:0 auto;padding:max(84px,26vh) 28px 45vh;color:#c3c9e6;font-size:15px;line-height:1.72;}
+#dt-light{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 900ms ease;}
+#dt-card.ready #dt-light{opacity:1;}
+#dt-close{position:absolute;top:14px;right:14px;z-index:3;height:34px;padding:0 16px;border-radius:999px;border:1px solid rgba(140,150,255,0.7);background:rgba(18,22,40,0.6);color:#c9ceff;font:500 13px/32px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer;opacity:0;transition:opacity 400ms ease;box-shadow:0 0 10px rgba(140,150,255,0.45);}
+#dt-card.ready #dt-close{opacity:1;}
+#dt-close:focus-visible,#dt-in a:focus-visible{outline:2px solid #c9ceff;outline-offset:3px;}
+#dt-in .dt-b{transition:filter 260ms linear,opacity 260ms linear;}
+#dt-in .k{font-size:12px;color:#8f98d8;letter-spacing:.02em;margin:0 0 10px;}
+#dt-in h1{font-size:30px;line-height:1.25;font-weight:500;color:#eef0ff;margin:0 0 14px;text-shadow:0 0 18px rgba(140,150,255,0.35);}
+#dt-in .lead{font-size:16px;color:#d6dbf5;margin:0 0 26px;}
+#dt-in .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;padding:18px 0;border-top:1px solid rgba(140,150,255,0.22);border-bottom:1px solid rgba(140,150,255,0.22);margin:0 0 26px;}
+#dt-in .meta div{font-size:13px;line-height:1.5;color:#c3c9e6;}
+#dt-in .meta span{display:block;font-size:11px;color:#8f98d8;margin-bottom:2px;}
+#dt-in .cta{display:inline-block;margin:0 0 30px;padding:9px 18px;border-radius:999px;border:1px solid rgba(140,150,255,0.8);color:#eef0ff;text-decoration:none;font-size:13px;background:rgba(140,150,255,0.18);box-shadow:0 0 14px rgba(140,150,255,0.45);}
+#dt-in .sec{font-size:12px;color:#8f98d8;letter-spacing:.06em;text-transform:uppercase;margin:56px 0 6px;}
+#dt-in h2{font-size:23px;line-height:1.3;font-weight:500;color:#e4e8ff;margin:0 0 18px;}
+#dt-in h3{font-size:17px;font-weight:500;color:#e4e8ff;margin:30px 0 10px;}
+#dt-in p{margin:0 0 14px;}
+#dt-in strong{color:#e4e8ff;font-weight:600;}
+#dt-in em{color:#8f98d8;font-size:13px;}
+#dt-in ul,#dt-in ol{margin:0 0 16px;padding-left:22px;}
+#dt-in li{margin:0 0 8px;}
+#dt-in img{display:block;width:100%;height:auto;border-radius:12px;margin:18px 0 10px;border:1px solid rgba(140,150,255,0.18);}
+#dt-in .vid{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;margin:0 0 26px;border:1px solid rgba(140,150,255,0.25);}
+#dt-in .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+#dt-in blockquote{margin:18px 0;padding:4px 0 4px 16px;border-left:2px solid rgba(140,150,255,0.7);color:#e4e8ff;}
+#dt-in a{color:#c9ceff;}
+@media (max-width:600px){#dt-in{padding:max(72px,20vh) 18px 40vh;font-size:14.5px;}#dt-in h1{font-size:24px;}#dt-in .meta{grid-template-columns:1fr;}}
+</style>
 </head>
 <body>
-<h2 class="sr-only">Version 52: 2D villi scene; the submersible turns away from the viewer and drives into the villi, the camera holds then chases from behind, and the projects view shows the submersible from the rear, left half at the right edge.</h2>
+<h2 class="sr-only">Version 62: deep-sea villi portfolio. Open a project card to read the full case study in a large card lit by a beam of light.</h2>
 <div id="wrap" style="position:relative;width:100%;overflow:hidden;background:#05080b;touch-action:none;">
 <canvas id="c" style="position:absolute;inset:0;width:100%;height:100%;display:block;"></canvas>
 <div style="position:absolute;left:14px;top:10px;font-size:12px;color:#9fb2b7;pointer-events:none;z-index:6;">Designing my new portfolio · work in progress</div>
@@ -20,7 +57,229 @@ html,body{margin:0;height:100%;overflow:hidden;background:#05080b;font-family:-a
 <div id="zone" style="position:absolute;z-index:4;display:none;"></div>
 <div id="nav" style="position:absolute;inset:0;pointer-events:none;z-index:5;"></div>
 <div id="hint" style="position:absolute;right:14px;bottom:10px;font-size:12px;color:#7f959b;pointer-events:none;z-index:6;">Move your mouse around to explore</div>
+<div id="detail" role="dialog" aria-modal="true" aria-labelledby="dt-title">
+<div id="dt-back"></div>
+<div id="dt-card">
+<div id="dt-scroll"><div id="dt-in"></div></div>
+<canvas id="dt-light" aria-hidden="true"></canvas>
+<button id="dt-close" type="button">← Back to projects</button>
 </div>
+</div>
+</div>
+<script>
+// Project case studies, copied from the Framer portfolio (zongyulu.framer.website) on 2026-12-16.
+// Images are served from Framer's CDN (framerusercontent.com).
+window.VILLI_PROJECTS = [
+{
+  id: 'secc',
+  title: 'Making transport booking easy for older adults',
+  company: 'SECC · UTS Capstone',
+  year: '2026',
+  description: 'Older adults did not need the live map we designed. After talking with five SECC clients, we changed MVP 1 to a “Help” button in the top-right corner of every screen. It shows a short guidance video first, and then lets users call SECC if they need more help.',
+  image: 'https://framerusercontent.com/images/ZRwOnMRcLpotw5Jex5RiBsh47Cw.png',
+  imageAlt: 'SECC transport booking app screens',
+  youtube: 'goE-4JnZyf8',
+  meta: [['Role','UX/UI Designer · Co-owner of MVP 1'],['Timeline','Mar – May 2026'],['Team','7 designers, Lean UX'],['Platform','iOS app (Figma prototype)']],
+  cta: { text: 'View prototype', href: 'https://www.figma.com/proto/7Eikn4kUuQ2NDdlZPjMkZf/SECC-Transportation-UI--Copy-?node-id=2265-6088&p=f&viewport=549%2C275%2C0.03&t=5ZIp9IBmm86aZlGB-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=2265%3A6088&page-id=1920%3A6755' },
+  sections: [
+  { name: 'Context', heading: 'Getting around is about independence', html: `
+<h3>At a glance</h3>
+<p><strong>The challenge: </strong>Make booking easy for older adults who are not confident with phones. We also had very little time with real users.</p>
+<p><strong>The pivot: </strong>Our interviews showed that older clients did not need a live map. So we removed it and added help on every screen.</p>
+<p><strong>My contribution:</strong></p>
+<ul><li><strong>Research: </strong>recorded our interviews at SECC, transcribed 3 interview recordings for the team, and did one more interview in Mandarin</li><li><strong>Evaluation: </strong>did a heuristic evaluation and found 2 high-severity problems in the live map</li><li><strong>Design: </strong>made the Chloe persona with Florence, and designed the emergency call pop-up and the first hi-fi help flow</li><li><strong>Figma: </strong>set up the team’s first Figma file and icons, built components (page headers, nav bars, video players), and rebuilt screens with Apple’s iOS 26 UI Kit</li></ul>
+<p><strong>Outcome: </strong>At the expert panel, SECC and industry experts liked the call support for people who are not confident with technology.</p>
+<h3>Background</h3>
+<p>SECC provides community transport that helps older adults get to medical appointments and social activities. Most bookings happen over the phone, often arranged by family members.</p>
+<p>Our field research showed that older adults preferred simple interfaces, familiar routines and phone-based communication, and that many users over 80 relied on carers or family. We realised the problem wasn't transport itself, but how accessible the booking experience was.</p>
+<p>An SECC staff member put it simply: many clients avoid doing things on their phones because they're scared of scams, and "their families do a lot for them."</p>
+<p>So we designed for both groups: older clients who want to book on their own, and family carers who book for them. Phone support stays one tap away.</p>
+<p>Working in a team of seven using Lean UX, we split the product into three MVPs. I joined the team shortly after the project began, and co-owned MVP 1 with Florence.</p>` },
+  { name: 'Early work & research', heading: 'Starting from assumptions', html: `
+<h3>Designing for mobility needs</h3>
+<p>Before any research, our team worked from assumptions. In our lo-fi prototype, I designed the "Book a Ride" and "Request Sent" screens. I added a Mobility Needs section (wheelchair, walker, other), because SECC staff need this to assign the right vehicle: an accessible van or a standard car.</p>
+<p>Reviewing my own screen, I worried the form was too crowded for older users. I proposed saving these needs to the user's profile, so they wouldn't have to re-enter them for every booking.</p>
+<img src="https://framerusercontent.com/images/eBuHgHMbZD3FC4V52DwXhBxs.jpg" alt="Lo-fi booking flow with a Mobility Needs section">
+<p><em>My lo-fi booking flow, with the Mobility Needs section.</em></p>
+<p>I also created our driver proto-persona, Dave. His fear of missing a pickup with no way to notify passengers shaped the driver's job screen, which added a map preview and client details. Midway through the project, our tutor asked each team to focus on one of the three user groups. We chose clients, so the driver side, and Dave, were set aside.</p>
+<p>Later research tested both ideas. An SECC driver told us their run sheet already lists each client's walker, sight or hearing needs, and dementia, which confirmed that mobility needs matter. But it also proved Dave wrong: drivers phone every client each morning, and simply beep outside their homes. Our assumed problem was already solved by a phone call.</p>
+<h3>Setting up the team's first Figma file</h3>
+<p>I set up our team's first Figma file, and sourced or made our initial icon set, which teammates later refined.</p>
+<p>I also noticed that SECC's brand blue and green were hard to read for older eyes. I asked Claude to propose a deeper, higher-contrast palette for our lo-fi and mid-fi screens. When I checked it myself in WebAIM, the AI had overstated the contrast ratios: the deepened colours reached only 3.7–4.05:1 with white text, enough for large, bold button labels, but not for body text.</p>
+<p><strong>AI can speed up accessibility work, but its numbers have to be verified.</strong></p>
+<img src="https://framerusercontent.com/images/h0oAQWEvvEPE4mV2VqMTJEN8PpA.png" alt="AI-generated colour palette used in lo-fi and mid-fi screens">
+<p><em>The AI-generated palette I used in lo-fi and mid-fi. Its contrast numbers were overstated; my own checks are in the text.</em></p>
+<p>Our final hi-fi palette, refined by Mary, mostly solved this a better way. Instead of darkening brand colours to carry white text, it kept lighter brand colours and put dark text on them. Eight of the nine pairs I tested passed WCAG AA for normal text (5.4:1 to 19.5:1). The one that failed was the navigation bar: white Inter Bold 16pt labels on blue, at 3.71:1. It taught me a simpler rule: when a brand colour is too light for white text, flip the text to dark.</p>
+<h3>Our first assumption: a live map</h3>
+<p>Early research pointed to one recurring worry: not knowing when the driver would arrive. This affected two groups. Older users like Anne wanted to know their booking went through and when they would be picked up. Family members like Chloe spent work breaks on the phone coordinating rides and worrying about safety.</p>
+<p>We assumed a real-time map would solve this for both, so MVP 1 was first built around live tracking.</p>
+<img src="https://framerusercontent.com/images/1XeOa9pJCcsdEK2KADt2vew63U.png" alt="MVP 1 first version with live driver tracking">
+<p><em>MVP 1, first version: live tracking of the driver, with a Call SECC Staff button.</em></p>
+<p>My contribution: I made the Chloe persona with Florence, recorded our interviews at SECC, transcribed 3 interview recordings for the team, and helped sort our findings in an affinity map.</p>
+<img src="https://framerusercontent.com/images/UJIi7j7Uy6lQMK9YqtbCuKB6c8M.png" alt="Persona: Anne, older user">
+<img src="https://framerusercontent.com/images/RWGAw8VQia67meROB0XCHO4pJ0.png" alt="Persona: Chloe, family carer">
+<p><em>Two of our three team personas: Anne (older user) and Chloe (family carer). I co-created Chloe with Florence.</em></p>` },
+  { name: 'Testing', heading: "The map wasn't the problem", html: `
+<p>In my heuristic evaluation, walking through the live map from an older user's perspective, I found two high-severity issues. Users didn't know who the phone button would call, and there was no call screen. And after tapping "No" on "Has your driver arrived?", there was no next step. I recommended adding a dedicated call screen and a recovery flow.</p>
+<img src="https://framerusercontent.com/images/Muoh1Vk49ZfS6X12oOEh5afZZHU.png" alt="Heuristic evaluation table by Zongyu Lu with four usability issues; two are rated high severity">
+<p><em>My heuristic evaluation, done from the perspective of an imagined older user (Kimo).</em></p>
+<p>Then we met real users. Six of us went to SECC to talk with older clients. Our time there was cut short, so we only talked with five people. My job on site was recording. But these five talks changed our main idea. Many of them rarely used smartphones. A live map felt strange to them, not helpful. They liked phone calls and talking to a real person.</p>
+<p>Our team’s usability tests showed another problem. Many people could not understand the screens, but they did not want to say it. <strong>So help should not wait for them to ask. It should already be on the screen.</strong></p>
+<p>An SECC driver confirmed it. Clients are picked up from home, so they don't need to track a bus.</p>
+<p>Language was another problem. I did a follow-up interview in Mandarin with an older woman. She had never used a ride app, because they were all in English. She said she would rather call than use an app, if the staff could speak Mandarin.</p>
+<p>We dropped the live map and redesigned MVP 1 around this insight.</p>
+<img src="https://framerusercontent.com/images/lMT9eJkJNWuHWc4U25zuhkI3QU.png" alt="Affinity map excerpt">
+<p><em>Affinity map excerpt: most participants aged 70–80 did not use mobile phones, though many were open to technology once barriers were removed.</em></p>
+<blockquote>"I'd like to learn about it, but it's hard for me. Sometimes you forget things." — Older SECC client, usability test</blockquote>` },
+  { name: 'Design', heading: 'From a finding to a help layer', html: `
+<h3>From finding to fix</h3>
+<p>Following my evaluation, I designed a confirmation pop-up for the map's emergency call button: "Call SECC staff for emergency?" with Call and Cancel. Users would know exactly who they were calling, and couldn't trigger an emergency call by accident. I also enlarged the call icon from 53 to 60pt and made it a component, so one change updated every screen.</p>
+<img src="https://framerusercontent.com/images/t0D9VqnJ89JOXgzjW4BsYqkhNBI.png" alt="Two versions of the emergency call confirmation pop-up">
+<p><em>Left: my first draft, which an older client understood straight away in testing. Right: my later revision.</em></p>
+<p>In our team’s usability testing, an older client read the button and understood it straight away: “Yeah, that’s for emergency… Call SECC staff for emergency.” He said he was comfortable using it.</p>
+<p>The live map was later replaced, but the idea of a clear, confirmed call to SECC carried into our final help layer.</p>
+<h3>A help layer on every screen</h3>
+<p>In our team discussion, Florence proposed a broader solution: help on every screen, with video guidance and a call prompt as the last resort. The team agreed, and Florence and I built it into a three-step support path:</p>
+<ol><li>A help button on every screen</li><li>A short guidance video explaining the current task</li><li>If the video isn't enough, a prompt to call SECC directly</li></ol>
+<p>This came directly from our research. Participants preferred talking to a person, but were reluctant to ask for help when they got lost. The video gives them a private first step, and the call keeps a real person within reach.</p>
+<p>Looking back, the dead-ends I found were symptoms of the same gap her idea addressed: when something went wrong, users had nowhere to turn.</p>
+<h3>My hi-fi version → the team's final</h3>
+<p>I designed the first hi-fi help flow, from the Help button to video guidance to "Need extra guidance?" to "Call SECC". I built it with component sets: page headers with Exit and Help for each task, navigation bars and video players. I also worked on the older-user and family-carer flows.</p>
+<img src="https://framerusercontent.com/images/ssqPn4TLLzRdg6OZP0pyiaGNbU.png" alt="Four iPhone screens of my hi-fi help flow: help prompt, video guidance, extra guidance prompt, and call SECC prompt">
+<p><em>My hi-fi help flow: help prompt, video guidance, extra guidance, then a call to SECC.</em></p>
+<p>The video guidance covers every core flow in the app, including individual booking, community booking, and managing existing bookings.</p>
+<p>I also rebuilt our layouts with Apple's iOS 26 UI Kit after our tutor flagged safe-zone and status-bar issues.</p>
+<img src="https://framerusercontent.com/images/ldRycF8JzdXORO90Ghki30dlx8.png" alt="Component sets: page headers and navigation bars">
+<p><em>Component sets I built: page headers with Exit and Help for each task, and navigation bars.</em></p>
+<p>In the final round, teammates simplified my flow. Each screen now shows only the video for its current task, and "Need extra guidance?" merged into a single "Do you want to call SECC for further support?" prompt.</p>
+<img src="https://framerusercontent.com/images/ou2KLlO3I1qlOdo59br9XInLk.png" alt="The team's final help flow">
+<p><em>The team's final version: one video per screen, and a single prompt to call SECC.</em></p>
+<p>Their changes removed a decision step, which is better for older users. What I'd keep from my version is the clear escalation, where each step offers the next level of help.</p>
+<h3>What SECC and industry experts said</h3>
+<p>At our expert panel, SECC and industry professionals valued the optional call support for users with lower digital confidence. They also recommended larger AM/PM touch targets, which we implemented across the booking flow.</p>
+<img src="https://framerusercontent.com/images/NMUMWzWbm63oTaF9k2tKoj9EE.png" alt="Affinity map excerpt">
+<p><em>Affinity map excerpt: participants preferred phone calls and human confirmation, but were reluctant to ask for help when confused.</em></p>` },
+  { name: 'Reflection', heading: 'What I learned', html: `
+<p>Testing early saved us from polishing a feature nobody needed. Letting research overturn our own idea was the most valuable part of the project.</p>
+<p>Accessibility isn't only about bigger text. For users with low digital confidence, it's also about always having a way to get help.</p>
+<p>Research does not always go as planned. Our time with users was short, but five real talks still changed the product. Next time, I will ask the most important question first.</p>
+<p>Bringing evidence into the room. My evaluation found the dead-ends early, but I didn't bring them into the team discussion when we set the direction. Now I prepare a one-page summary of key findings before each design discussion.</p>
+<p>Verify AI output. AI saved me time on colour and documentation, but its contrast numbers were wrong. I now check every number myself.</p>
+<p>Next, I'd test the video guidance with older users to see whether it reduces calls, or simply moves them elsewhere.</p>` }
+  ]
+},
+{
+  id: 'dews',
+  title: 'Disaster readiness in English and 中文',
+  company: 'DEWS · Personal project',
+  year: '2026',
+  description: 'I defined and designed DEWS, an offline web app that helps people in Australia understand disaster warnings and act on them, in English and Chinese. I design directly in a working app built with Claude, and test every version on real devices.',
+  image: 'https://framerusercontent.com/images/4X0vaRVOkquj36PxGwi8rClpg.jpg',
+  imageAlt: 'DEWS warning flow: home, the warning explained step by step, and emergency mode with a compass',
+  meta: [['Role','Product definition and experience design'],['Timeline','Jun 2026 – now'],['Team','Solo, designed in code with Claude (AI)'],['Platform','Web app for phone, tablet and desktop']],
+  cta: { text: 'Open the live demo', href: 'https://laika70.github.io/dews-web' },
+  sections: [
+  { name: 'Context', heading: 'Warnings in a language you may not read', html: `
+<p>People facing a disaster in an unfamiliar country or language often don’t know what to do next. Official warnings in Australia are mostly in English, and newcomers may not know the warning levels, which number to call (000 or 132 500) or where to go.</p>
+<p>DEWS helps people in Australia get ready for disasters and act when a warning arrives, in English and Chinese. It works offline, so the guides, the emergency card and nearby safe places are still there with no internet. The first users are international students in Sydney.</p>
+<p><em>Warning flow: home → the warning explained step by step (what, how far, what to do) → emergency mode with a compass to the nearest real help point.</em></p>` },
+  { name: 'My role', heading: 'Designing in a working app, not in Figma', html: `
+<p>I own the product direction of DEWS: the problem, who it’s for, what it does and how it flows, and the visual direction. I don’t draw screens in Figma first. I design directly in a working app with Claude, an AI assistant that writes most of the code. I decide what to build and why, test every version on real phones, a tablet and a Mac, and approve each change. Every decision is logged in the project’s design-decisions file, with who proposed it and why.</p>` },
+  { name: 'Process', heading: 'Design in code, test on real devices, repeat', html: `
+<p><strong>June:</strong> idea and first demo. I started with a big question: a disaster app for everyone. Looking at existing apps such as HAVEN and the Red Cross app, I narrowed it to offline survival guidance first, and built a quick web demo with three large buttons.</p>
+<p><strong>October:</strong> full redesign (v2). The demo proved the idea but not the experience. I redesigned features, UI and flows around four core tasks, and started a decision log recording who decided what and why.</p>
+<p><strong>Testing on my phone, tablet and Mac changed the design.</strong> The red felt glaring, so red is now only for emergencies. “Me” was unclear, so it became “Profile”. Location failed indoors, so safe places are now stored in the app. The desktop layout was too small on a tablet, so I added a tablet version. An offline test showed the “warnings may be out of date” note was the least visible message on screen, so it now sits on the warning card itself.</p>
+<p><strong>November:</strong> real warnings and accessibility. Live NSW RFS bushfire warnings, a short guided tour on every screen, and an automated WCAG 2.2 AA audit (in testing).</p>
+<p><strong>A new idea:</strong> “Are you in danger?” Typing is hard in a panic, so DEWS drafts a help message people can edit and read out on a 000 call.</p>
+<p><strong>Next:</strong> talk to users. Interviews and usability tests with people new to Australia, to check which of my assumptions are true.</p>` },
+  { name: 'Design', heading: 'What I designed', html: `
+<ul><li><strong>Warning flow, built on the Australian Warning System:</strong> what’s happening → how far from you → do you need to act → what to take → where to go.</li><li><strong>Emergency mode:</strong> Call 000 and “Tell family I’m safe” always at the top, a live compass pointing to the nearest real help point, and “Are you in danger?”: DEWS writes an editable help message to read out on a 000 call.</li><li><strong>Learn and Prepare:</strong> guides for bushfire, flood, storm, heatwave and earthquake, an emergency kit calculator and a household plan.</li><li><strong>Profile:</strong> an emergency card in English for responders, including access needs such as using a wheelchair or being hard of hearing.</li><li>Three layouts for phone, tablet and desktop, from one shared codebase.</li></ul>
+<img src="https://framerusercontent.com/images/RKye3tD8ULRt1HiT5h05aJ2kZZ0.jpg" alt="DEWS help message flow">
+<p><em>Help message: pick or type what’s happening → check and edit the message DEWS wrote → call 000 and read it out, or text it to someone.</em></p>
+<img src="https://framerusercontent.com/images/jScPhcWVNmu9yfDMPguQ7drm3I.jpg" alt="DEWS prepare screens">
+<p><em>Prepare before it happens: learn about each disaster, build a kit, fill in an emergency card for responders.</em></p>` },
+  { name: 'Key decisions', heading: 'Decisions that keep people safe', html: `
+<ul><li><strong>Official refuge points only.</strong> The map first included crowd-mapped “assembly points”, some of them fire-drill points inside the M5 tunnel. People act on what the map shows, so I removed them all and switched to the official NSW RFS list of 240 Neighbourhood Safer Places in Greater Sydney, each shown with its source and check date.</li><li><strong>A help flow designed for panic.</strong> Typing is hard in an emergency, so people pick what’s happening and DEWS drafts an editable help message in English, with voice input. I proposed this flow; once research showed that 000 can’t receive text messages, I changed it so people read the message out to the operator instead of sending it.</li><li><strong>Only official advice.</strong> Every safety step comes from an official source such as NSW RFS or NSW SES, shown with its source and date. AI never writes survival advice.</li><li><strong>The official level decides.</strong> Whether to leave or shelter comes from the official warning, never from the app.</li><li><strong>Red only for emergencies.</strong> Everything else uses calm, low-saturation colour, based on research showing saturation raises arousal more than hue does.</li><li><strong>“You are here” in violet.</strong> Blue already meant drinking water, so the user’s position got a colour no place uses.</li></ul>` },
+  { name: 'Where it is now', heading: 'Accessibility, testing and next steps', html: `
+<p>Extra-large text, screen-reader labels and the same meaning in English and Chinese on every screen. In testing: automated WCAG 2.2 AA checks on 19 screens, in light and dark mode, both languages and four screen sizes.</p>
+<img src="https://framerusercontent.com/images/ikMPNfEonx5b7Kwgpkbfq2hMDYc.jpg" alt="DEWS desktop layout">
+<p>The live demo uses sample warnings. Real NSW RFS bushfire warnings are in testing. Next: usability tests with 5 to 8 international students, then push notifications.</p>` }
+  ]
+}
+];
+</script>
+<script>
+// 项目大卡片（第 62 版）：点项目卡片，卡片展开成大卡片；一束光从左上角照到大卡片中央，轻轻晃动；
+// 上下滚动时，离光斑越远的文字和图片越暗、越模糊
+window.VilliDetail=(()=>{
+const P=window.VILLI_PROJECTS||[];
+const wrap=document.getElementById('wrap'),root=document.getElementById('detail'),card=document.getElementById('dt-card'),
+scroll=document.getElementById('dt-scroll'),inner=document.getElementById('dt-in'),light=document.getElementById('dt-light'),
+lx=light.getContext('2d'),closeB=document.getElementById('dt-close');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let src=null,raf=0,blocks=[],t0=0,isOpen=false,LS=0.35,ease=0;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function build(p){
+ let h=`<p class="k">${esc(p.company)} · ${esc(p.year)}</p><h1 id="dt-title">${esc(p.title)}</h1><p class="lead">${esc(p.description)}</p>`;
+ h+=`<div class="meta">${p.meta.map(m=>`<div><span>${esc(m[0])}</span>${esc(m[1])}</div>`).join('')}</div>`;
+ if(p.cta)h+=`<a class="cta" href="${p.cta.href}" target="_blank" rel="noopener">${esc(p.cta.text)} ↗</a>`;
+ if(p.image)h+=`<img src="${p.image}" alt="${esc(p.imageAlt||'')}">`;
+ if(p.youtube)h+=`<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${p.youtube}" title="${esc(p.title)} video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+ p.sections.forEach(s=>{h+=`<p class="sec">${esc(s.name)}</p><h2>${esc(s.heading)}</h2>${s.html}`;});
+ inner.innerHTML=h;
+ inner.querySelectorAll('img').forEach(im=>{im.loading='lazy';im.decoding='async';});
+ blocks=[...inner.children].map(el=>{el.classList.add('dt-b');return{el,b:-1};});
+}
+function finalRect(){const W=wrap.clientWidth,H=wrap.clientHeight,n=W<600;const w=n?W-16:Math.min(900,W*0.9),h=n?H-16:H*0.9;return{l:(W-w)/2,t:(H-h)/2,w,h};}
+function rectOf(el){const r=el.getBoundingClientRect(),w=wrap.getBoundingClientRect();return{l:r.left-w.left,t:r.top-w.top,w:r.width,h:r.height};}
+function place(r){card.style.left=r.l+'px';card.style.top=r.t+'px';card.style.width=r.w+'px';card.style.height=r.h+'px';}
+function sizeLight(){const r=card.getBoundingClientRect();light.width=Math.max(1,Math.round(r.width*LS));light.height=Math.max(1,Math.round(r.height*LS));}
+// 光：先把整张卡片压暗，再沿着「左上角 → 光斑」的光束和光斑本身把暗挖开，最后叠一层淡淡的紫色光
+function drawLight(t){
+ const w=light.width,h=light.height;if(!w)return h*0.5;
+ const k=reduce?0:1,j=Math.min(w,h);
+ const sx=w*0.5+k*(Math.sin(t*0.53)*0.035*w+Math.sin(t*1.37)*0.012*w),
+       sy=h*0.47+k*(Math.sin(t*0.41+1.3)*0.035*h+Math.sin(t*1.71)*0.012*h),
+       pulse=1+k*0.05*Math.sin(t*2.3),ox=-0.08*w,oy=-0.12*h;
+ lx.globalCompositeOperation='source-over';lx.clearRect(0,0,w,h);
+ lx.fillStyle=`rgba(3,5,10,${0.78*ease})`;lx.fillRect(0,0,w,h);
+ lx.globalCompositeOperation='destination-out';
+ const a=Math.atan2(sy-oy,sx-ox),L=Math.hypot(sx-ox,sy-oy),spr=0.2+k*0.012*Math.sin(t*0.9);
+ lx.save();lx.translate(ox,oy);lx.rotate(a);
+ const g1=lx.createLinearGradient(0,0,L*1.25,0);g1.addColorStop(0,'rgba(0,0,0,0.55)');g1.addColorStop(0.75,'rgba(0,0,0,0.4)');g1.addColorStop(1,'rgba(0,0,0,0)');
+ lx.fillStyle=g1;lx.beginPath();lx.moveTo(0,-j*0.02);lx.lineTo(L*1.25,-L*1.25*Math.tan(spr));lx.lineTo(L*1.25,L*1.25*Math.tan(spr));lx.lineTo(0,j*0.02);lx.closePath();lx.fill();lx.restore();
+ const rx=w*0.46*pulse,ry=h*0.3*pulse;lx.save();lx.translate(sx,sy);lx.scale(1,ry/rx);
+ const g2=lx.createRadialGradient(0,0,0,0,0,rx);g2.addColorStop(0,'rgba(0,0,0,1)');g2.addColorStop(0.5,'rgba(0,0,0,0.92)');g2.addColorStop(1,'rgba(0,0,0,0)');
+ lx.fillStyle=g2;lx.beginPath();lx.arc(0,0,rx,0,Math.PI*2);lx.fill();lx.restore();
+ lx.globalCompositeOperation='lighter';
+ lx.save();lx.translate(ox,oy);lx.rotate(a);
+ const g3=lx.createLinearGradient(0,0,L*1.2,0);g3.addColorStop(0,`rgba(200,206,255,${0.16*ease})`);g3.addColorStop(1,'rgba(140,150,255,0)');
+ lx.fillStyle=g3;lx.beginPath();lx.moveTo(0,0);lx.lineTo(L*1.2,-L*1.2*Math.tan(spr*0.8));lx.lineTo(L*1.2,L*1.2*Math.tan(spr*0.8));lx.closePath();lx.fill();lx.restore();
+ return sy/h;
+}
+// 文字：离光斑越远，越暗、越模糊（最多模糊 2.4px、暗到 40%）
+function shade(spot){
+ const cr=card.getBoundingClientRect(),cy=cr.top+cr.height*spot,half=cr.height*0.5;
+ for(const o of blocks){const r=o.el.getBoundingClientRect();if(r.bottom<cr.top-40||r.top>cr.bottom+40)continue;
+  const d=Math.max(0,r.top-cy,cy-r.bottom)/half,v=Math.min(1,Math.max(0,(d-0.28)/0.6)),q=Math.round(v*12)/12;
+  if(q===o.b)continue;o.b=q;o.el.style.filter=q&&!reduce?`blur(${(q*2.4).toFixed(2)}px)`:'none';o.el.style.opacity=(1-q*0.6).toFixed(2);}
+}
+function loop(now){if(!isOpen)return;const t=(now-t0)/1000;ease=Math.min(1,ease+0.03);const s=drawLight(t);shade(s);raf=requestAnimationFrame(loop);}
+function open(i,el){const p=P[i];if(!p||isOpen)return;isOpen=true;src=el;build(p);scroll.scrollTop=0;
+ root.classList.add('on');card.classList.remove('ready');card.style.transition='none';card.style.borderRadius='16px';place(rectOf(el));el.style.visibility='hidden';
+ card.offsetWidth;card.style.transition='';requestAnimationFrame(()=>{root.classList.add('open');card.style.borderRadius='20px';place(finalRect());});
+ const done=()=>{card.removeEventListener('transitionend',done);if(!isOpen)return;sizeLight();ease=0;card.classList.add('ready');t0=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);closeB.focus({preventScroll:true});};
+ card.addEventListener('transitionend',done);setTimeout(done,reduce?50:760);}
+function close(){if(!isOpen)return;isOpen=false;cancelAnimationFrame(raf);card.classList.remove('ready');root.classList.remove('open');
+ setTimeout(()=>{if(src)place(rectOf(src));card.style.borderRadius='16px';},150);
+ setTimeout(()=>{root.classList.remove('on');if(src){src.style.visibility='';src.focus({preventScroll:true});}src=null;inner.innerHTML='';blocks=[];},900);}
+closeB.addEventListener('click',close);document.getElementById('dt-back').addEventListener('click',close);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen)close();});
+addEventListener('resize',()=>{if(isOpen){place(finalRect());sizeLight();blocks.forEach(o=>o.b=-1);}});
+['wheel','touchmove','pointermove','pointerdown'].forEach(ev=>root.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+return{open,close,isOpen:()=>isOpen};
+})();
+</script>
 <script>
 (()=>{
 const wrap=document.getElementById('wrap'),c=document.getElementById('c'),ctx=c.getContext('2d');
@@ -133,7 +392,7 @@ const HBTN=['Projects','Experiments','About','Resume'].map((l,i)=>{const b=docum
 css(b,{height:'40px',padding:'0 20px','font-size':'14px',background:'rgba(18,22,40,0.42)','box-shadow':HPS,transition:'transform 700ms cubic-bezier(.22,1,.36,1), opacity 600ms ease, filter 600ms ease'});nav.appendChild(b);return b;});
 const IBTN=['↑ Surface','Projects','Experiments','About','Resume'].map((l,i)=>{const b=document.createElement('div');b.setAttribute('role','button');b.tabIndex=-1;b.textContent=l;const on=i===1;css(b,PILLCSS);
 css(b,{height:'34px',padding:'0 16px','font-size':'13px',background:on?'rgba(140,150,255,0.3)':'rgba(18,22,40,0.5)','box-shadow':on?'0 0 16px rgba(140,150,255,0.8), inset 0 0 10px rgba(200,206,255,0.4)':HPS,color:on?'#eef0ff':'#c9ceff',transition:'transform 380ms cubic-bezier(.34,1.56,.64,1), opacity 200ms ease'});nav.appendChild(b);return b;});
-const PROJ=[{t:'SECC — Accessible Transport App',k:'Capstone · 2026',d:'Helping older adults in Sydney book community transport, with in-app video guidance and a phone-call fallback.',tags:['UX research','Usability testing','Figma']},{t:'DEWS — Disaster Early Warning System',k:'Concept · 2026',d:'An offline-first, bilingual app that helps people prepare for disasters, with step-by-step guides for earthquakes, floods and bushfires.',tags:['Concept','Mobile app']},{t:'More projects surfacing soon',k:'',d:'',tags:[],ghost:true}];
+const PROJ=[{t:'SECC — Accessible Transport App',k:'SECC · UTS Capstone · 2026',d:'Helping older adults in Sydney book community transport, with in-app video guidance and a phone-call fallback.',tags:['UX research','Usability testing','Figma']},{t:'DEWS — Disaster Early Warning System',k:'DEWS · Personal project · 2026',d:'An offline web app that helps people in Australia understand disaster warnings and act on them, in English and Chinese.',tags:['Product definition','Designed in code']},{t:'More projects surfacing soon',k:'',d:'',tags:[],ghost:true}];
 const CSH='0 0 14px rgba(140,150,255,0.18), inset 0 0 12px rgba(140,150,255,0.08)';
 const cards=PROJ.map(p=>{const el=document.createElement('div');el.setAttribute('role','button');el.tabIndex=-1;
 css(el,{position:'relative',padding:p.ghost?'14px 20px':'18px 20px','border-radius':'16px',border:`1px solid rgba(140,150,255,${p.ghost?0.25:0.5})`,background:p.ghost?'rgba(14,18,30,0.25)':'rgba(14,18,30,0.55)','backdrop-filter':'blur(16px) saturate(130%)','-webkit-backdrop-filter':'blur(16px) saturate(130%)','box-shadow':p.ghost?'none':CSH,transition:'opacity 600ms ease, translate 700ms cubic-bezier(.2,.8,.2,1)',opacity:'0',translate:'0 24px','pointer-events':'none'});
@@ -142,6 +401,8 @@ el._k=el.firstChild;const t=document.createElement('div');el._t=t;t.textContent=
 if(p.d){const d=document.createElement('div');el._d=d;d.textContent=p.d;css(d,{'font-size':'13px','line-height':'1.55',color:'#aeb6d8','margin-bottom':'10px'});el.appendChild(d);}
 if(p.tags.length){const tw=document.createElement('div');css(tw,{display:'flex',gap:'6px','flex-wrap':'wrap'});p.tags.forEach(x=>{const s=document.createElement('span');s.textContent=x;css(s,{'font-size':'11px',padding:'3px 9px','border-radius':'999px',border:'1px solid rgba(140,150,255,0.35)',color:'#c9ceff'});tw.appendChild(s);});el.appendChild(tw);}
 center.appendChild(el);return el;});
+// 第 62 版：点项目卡片 → 展开成大卡片（详情见上面的 VilliDetail）
+cards.forEach((el,i)=>{if(PROJ[i].ghost)return;el.style.cursor='pointer';el.setAttribute('aria-label','Open case study: '+PROJ[i].t);el.addEventListener('pointerdown',e=>e.stopPropagation());el.addEventListener('click',()=>window.VilliDetail.open(i,el));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();window.VilliDetail.open(i,el);}});});
 const phWrap=document.createElement('div');css(phWrap,{position:'absolute',left:'0',right:'0',top:'50%',transform:'translateY(-50%)','pointer-events':'none'});
 const ph=document.createElement('div');css(ph,{position:'relative',padding:'28px 26px','border-radius':'16px',border:'1px solid rgba(140,150,255,0.5)',background:'rgba(14,18,30,0.55)','backdrop-filter':'blur(16px) saturate(130%)','-webkit-backdrop-filter':'blur(16px) saturate(130%)','box-shadow':CSH,transition:'opacity 600ms ease, translate 700ms cubic-bezier(.2,.8,.2,1)',opacity:'0',translate:'0 24px','pointer-events':'none'});
 const phT=document.createElement('div');css(phT,{'font-size':'12px',color:'#8f98d8','margin-bottom':'8px','letter-spacing':'0.02em'});ph.appendChild(phT);

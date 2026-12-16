@@ -12,12 +12,13 @@ One night, half-asleep, I saw soft glowing villi swaying in the dark. I sketched
 - **Catch the submersible** — navigation bubbles float up around it.
 - **Pick a destination** — one continuous camera move follows the submersible into the villi, ending behind its tail.
 - **Switch pages** — the submersible sprints ahead, sweeping the villi aside, and the camera chases it.
+- **Open a project** — the card grows into a large card. A beam of light falls from the top left onto the middle of the card and sways slightly; text above and below the light is darker and slightly blurred as you scroll.
 - **↑ Surface** to fly back out.
 
 Best viewed in Chrome or Safari on a desktop. Navigation on phones is still being designed.
 
 ## Status
-Work in progress. Only the Projects page has content; Experiments, About and Resume are placeholders.
+Work in progress. The Projects page has the full SECC and DEWS case studies (copied from my Framer portfolio); Experiments, About and Resume are placeholders. See `CHANGELOG.md` for what changed in each version.
 
 ## Credits
 Concept sketch, art direction & motion design by Zongyu (Laika) Lu · rendered with code (AI-assisted).
