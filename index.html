@@ -13,27 +13,27 @@ html,body{margin:0;height:100%;overflow:hidden;background:#05080b;font-family:-a
 #detail{position:absolute;inset:0;z-index:9;display:none;}
 #detail.on{display:block;}
 #dt-back{position:absolute;inset:0;background:rgba(2,4,8,0);transition:background 600ms ease;}
-#detail.open #dt-back{background:rgba(2,4,8,0.6);}
-#dt-card{position:absolute;overflow:hidden;border-radius:16px;border:1px solid rgba(140,150,255,0.5);background:#090c16;box-shadow:0 0 30px rgba(140,150,255,0.22),inset 0 0 16px rgba(140,150,255,0.08);transition:left 700ms cubic-bezier(.2,.8,.2,1),top 700ms cubic-bezier(.2,.8,.2,1),width 700ms cubic-bezier(.2,.8,.2,1),height 700ms cubic-bezier(.2,.8,.2,1),border-radius 700ms ease;}
+#detail.open #dt-back{background:rgba(2,4,8,0.18);}
+#dt-card{position:absolute;overflow:hidden;border-radius:16px;border:1px solid rgba(140,150,255,0.5);background:rgba(14,18,30,0.72);-webkit-backdrop-filter:blur(18px) saturate(130%);backdrop-filter:blur(18px) saturate(130%);box-shadow:0 0 30px rgba(140,150,255,0.22),inset 0 0 16px rgba(140,150,255,0.08);transition:left 700ms cubic-bezier(.2,.8,.2,1),top 700ms cubic-bezier(.2,.8,.2,1),width 700ms cubic-bezier(.2,.8,.2,1),height 700ms cubic-bezier(.2,.8,.2,1),border-radius 700ms ease;}
 #dt-scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;opacity:0;transition:opacity 500ms ease;scrollbar-width:thin;scrollbar-color:rgba(140,150,255,0.35) transparent;}
 #dt-card.ready #dt-scroll{opacity:1;}
 #dt-in{max-width:680px;margin:0 auto;padding:84px 28px 96px;color:#c3c9e6;font-size:15px;line-height:1.72;}
 #dt-close{position:absolute;top:14px;right:14px;z-index:3;height:34px;padding:0 16px;border-radius:999px;border:1px solid rgba(140,150,255,0.7);background:rgba(18,22,40,0.6);color:#c9ceff;font:500 13px/32px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer;opacity:0;transition:opacity 400ms ease;box-shadow:0 0 10px rgba(140,150,255,0.45);}
 #dt-card.ready #dt-close{opacity:1;}
 #dt-close:focus-visible,#dt-in a:focus-visible{outline:2px solid #c9ceff;outline-offset:3px;}
-#dt-in .k{font-size:12px;color:#8f98d8;letter-spacing:.02em;margin:0 0 10px;}
+#dt-in .k{font-size:12px;color:#aab2ea;letter-spacing:.02em;margin:0 0 10px;}
 #dt-in h1{font-size:30px;line-height:1.25;font-weight:500;color:#eef0ff;margin:0 0 14px;text-shadow:0 0 18px rgba(140,150,255,0.35);}
 #dt-in .lead{font-size:16px;color:#d6dbf5;margin:0 0 26px;}
 #dt-in .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;padding:18px 0;border-top:1px solid rgba(140,150,255,0.22);border-bottom:1px solid rgba(140,150,255,0.22);margin:0 0 26px;}
 #dt-in .meta div{font-size:13px;line-height:1.5;color:#c3c9e6;}
-#dt-in .meta span{display:block;font-size:11px;color:#8f98d8;margin-bottom:2px;}
+#dt-in .meta span{display:block;font-size:11px;color:#aab2ea;margin-bottom:2px;}
 #dt-in .cta{display:inline-block;margin:0 0 30px;padding:9px 18px;border-radius:999px;border:1px solid rgba(140,150,255,0.8);color:#eef0ff;text-decoration:none;font-size:13px;background:rgba(140,150,255,0.18);box-shadow:0 0 14px rgba(140,150,255,0.45);}
-#dt-in .sec{font-size:12px;color:#8f98d8;letter-spacing:.06em;text-transform:uppercase;margin:56px 0 6px;}
+#dt-in .sec{font-size:12px;color:#aab2ea;letter-spacing:.06em;text-transform:uppercase;margin:56px 0 6px;}
 #dt-in h2{font-size:23px;line-height:1.3;font-weight:500;color:#e4e8ff;margin:0 0 18px;}
 #dt-in h3{font-size:17px;font-weight:500;color:#e4e8ff;margin:30px 0 10px;}
 #dt-in p{margin:0 0 14px;}
 #dt-in strong{color:#e4e8ff;font-weight:600;}
-#dt-in em{color:#8f98d8;font-size:13px;}
+#dt-in em{color:#aab2ea;font-size:13px;}
 #dt-in ul,#dt-in ol{margin:0 0 16px;padding-left:22px;}
 #dt-in li{margin:0 0 8px;}
 #dt-in img{display:block;width:100%;height:auto;border-radius:12px;margin:18px 0 10px;border:1px solid rgba(140,150,255,0.18);}
@@ -48,7 +48,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#05080b;font-family:-a
 </style>
 </head>
 <body>
-<h2 class="sr-only">Version 64: deep-sea villi portfolio. Open a project card to read the full case study in a large card.</h2>
+<h2 class="sr-only">Version 65: deep-sea villi portfolio. Open a project card to read the full case study in a large card.</h2>
 <div id="wrap" style="position:relative;width:100%;overflow:hidden;background:#05080b;touch-action:none;">
 <canvas id="c" style="position:absolute;inset:0;width:100%;height:100%;display:block;"></canvas>
 <div style="position:absolute;left:14px;top:10px;font-size:12px;color:#b4c3c8;text-shadow:0 0 4px #05080b,0 0 10px #05080b,0 0 18px #05080b;pointer-events:none;z-index:6;">Designing my new portfolio · work in progress</div>
@@ -231,12 +231,12 @@ function finalRect(){const W=wrap.clientWidth,H=wrap.clientHeight,n=W<600;const 
 function rectOf(el){const r=el.getBoundingClientRect(),w=wrap.getBoundingClientRect();return{l:r.left-w.left,t:r.top-w.top,w:r.width,h:r.height};}
 function place(r){card.style.left=r.l+'px';card.style.top=r.t+'px';card.style.width=r.w+'px';card.style.height=r.h+'px';}
 function open(i,el){const p=P[i];if(!p||isOpen)return;isOpen=true;src=el;build(p);scroll.scrollTop=0;
- root.classList.add('on');card.classList.remove('ready');card.style.transition='none';card.style.borderRadius='16px';place(rectOf(el));el.style.visibility='hidden';
+ root.classList.add('on');card.classList.remove('ready');const ctr=document.getElementById('center');ctr.style.transition='opacity 400ms ease';ctr.style.opacity='0';card.style.transition='none';card.style.borderRadius='16px';place(rectOf(el));el.style.visibility='hidden';
  card.offsetWidth;card.style.transition='';requestAnimationFrame(()=>{root.classList.add('open');card.style.borderRadius='20px';place(finalRect());});
  const done=()=>{card.removeEventListener('transitionend',done);if(!isOpen)return;card.classList.add('ready');closeB.focus({preventScroll:true});};
  card.addEventListener('transitionend',done);setTimeout(done,reduce?50:760);}
 function close(){if(!isOpen)return;isOpen=false;card.classList.remove('ready');root.classList.remove('open');
- setTimeout(()=>{if(src)place(rectOf(src));card.style.borderRadius='16px';},150);
+ setTimeout(()=>{if(src)place(rectOf(src));card.style.borderRadius='16px';const ctr=document.getElementById('center');ctr.style.opacity='1';},150);
  setTimeout(()=>{root.classList.remove('on');if(src){src.style.visibility='';src.focus({preventScroll:true});}src=null;inner.innerHTML='';},900);}
 closeB.addEventListener('click',close);document.getElementById('dt-back').addEventListener('click',close);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen)close();});
