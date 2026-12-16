@@ -2,6 +2,10 @@
 
 每个版本的 HTML 也存放在电脑：桌面 / work / Portfolio / new portfolio，文件名为 `新作品集demo_vXX.html`。
 
+## v64 · 2026-12-16
+- **图片存进网站自己的文件夹**：SECC、DEWS 的 17 张图片从 Framer 图床下载到 `assets/projects/`，网站不再依赖 Framer。HTML 必须和 `assets` 文件夹放在一起才能显示图片。
+- 视频保持：上线（GitHub Pages）后可直接播放；本地双击打开时显示封面 + 去 YouTube 看的按钮。
+
 ## v63 · 2026-12-16
 - **去掉光照效果**：大卡片里不再有光束、压暗和文字模糊，点开项目就直接看清全部内容；内容从卡片顶部开始排。
 - **视频**：在网站上（GitHub Pages）照常嵌入播放。从电脑本地直接双击打开 HTML 时，YouTube 不允许嵌入播放（会报「错误 153」），所以本地改为显示视频封面 + 「Watch the video on YouTube」链接。

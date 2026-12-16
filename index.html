@@ -48,7 +48,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#05080b;font-family:-a
 </style>
 </head>
 <body>
-<h2 class="sr-only">Version 63: deep-sea villi portfolio. Open a project card to read the full case study in a large card.</h2>
+<h2 class="sr-only">Version 64: deep-sea villi portfolio. Open a project card to read the full case study in a large card.</h2>
 <div id="wrap" style="position:relative;width:100%;overflow:hidden;background:#05080b;touch-action:none;">
 <canvas id="c" style="position:absolute;inset:0;width:100%;height:100%;display:block;"></canvas>
 <div style="position:absolute;left:14px;top:10px;font-size:12px;color:#b4c3c8;text-shadow:0 0 4px #05080b,0 0 10px #05080b,0 0 18px #05080b;pointer-events:none;z-index:6;">Designing my new portfolio · work in progress</div>
@@ -75,7 +75,7 @@ window.VILLI_PROJECTS = [
   company: 'SECC · UTS Capstone',
   year: '2026',
   description: 'Older adults did not need the live map we designed. After talking with five SECC clients, we changed MVP 1 to a “Help” button in the top-right corner of every screen. It shows a short guidance video first, and then lets users call SECC if they need more help.',
-  image: 'https://framerusercontent.com/images/ZRwOnMRcLpotw5Jex5RiBsh47Cw.png',
+  image: 'assets/projects/ZRwOnMRcLpotw5Jex5RiBsh47Cw.png',
   imageAlt: 'SECC transport booking app screens',
   youtube: 'goE-4JnZyf8',
   meta: [['Role','UX/UI Designer · Co-owner of MVP 1'],['Timeline','Mar – May 2026'],['Team','7 designers, Lean UX'],['Platform','iOS app (Figma prototype)']],
@@ -98,7 +98,7 @@ window.VILLI_PROJECTS = [
 <h3>Designing for mobility needs</h3>
 <p>Before any research, our team worked from assumptions. In our lo-fi prototype, I designed the "Book a Ride" and "Request Sent" screens. I added a Mobility Needs section (wheelchair, walker, other), because SECC staff need this to assign the right vehicle: an accessible van or a standard car.</p>
 <p>Reviewing my own screen, I worried the form was too crowded for older users. I proposed saving these needs to the user's profile, so they wouldn't have to re-enter them for every booking.</p>
-<img src="https://framerusercontent.com/images/eBuHgHMbZD3FC4V52DwXhBxs.jpg" alt="Lo-fi booking flow with a Mobility Needs section">
+<img src="assets/projects/eBuHgHMbZD3FC4V52DwXhBxs.jpg" alt="Lo-fi booking flow with a Mobility Needs section">
 <p><em>My lo-fi booking flow, with the Mobility Needs section.</em></p>
 <p>I also created our driver proto-persona, Dave. His fear of missing a pickup with no way to notify passengers shaped the driver's job screen, which added a map preview and client details. Midway through the project, our tutor asked each team to focus on one of the three user groups. We chose clients, so the driver side, and Dave, were set aside.</p>
 <p>Later research tested both ideas. An SECC driver told us their run sheet already lists each client's walker, sight or hearing needs, and dementia, which confirmed that mobility needs matter. But it also proved Dave wrong: drivers phone every client each morning, and simply beep outside their homes. Our assumed problem was already solved by a phone call.</p>
@@ -106,34 +106,34 @@ window.VILLI_PROJECTS = [
 <p>I set up our team's first Figma file, and sourced or made our initial icon set, which teammates later refined.</p>
 <p>I also noticed that SECC's brand blue and green were hard to read for older eyes. I asked Claude to propose a deeper, higher-contrast palette for our lo-fi and mid-fi screens. When I checked it myself in WebAIM, the AI had overstated the contrast ratios: the deepened colours reached only 3.7–4.05:1 with white text, enough for large, bold button labels, but not for body text.</p>
 <p><strong>AI can speed up accessibility work, but its numbers have to be verified.</strong></p>
-<img src="https://framerusercontent.com/images/h0oAQWEvvEPE4mV2VqMTJEN8PpA.png" alt="AI-generated colour palette used in lo-fi and mid-fi screens">
+<img src="assets/projects/h0oAQWEvvEPE4mV2VqMTJEN8PpA.png" alt="AI-generated colour palette used in lo-fi and mid-fi screens">
 <p><em>The AI-generated palette I used in lo-fi and mid-fi. Its contrast numbers were overstated; my own checks are in the text.</em></p>
 <p>Our final hi-fi palette, refined by Mary, mostly solved this a better way. Instead of darkening brand colours to carry white text, it kept lighter brand colours and put dark text on them. Eight of the nine pairs I tested passed WCAG AA for normal text (5.4:1 to 19.5:1). The one that failed was the navigation bar: white Inter Bold 16pt labels on blue, at 3.71:1. It taught me a simpler rule: when a brand colour is too light for white text, flip the text to dark.</p>
 <h3>Our first assumption: a live map</h3>
 <p>Early research pointed to one recurring worry: not knowing when the driver would arrive. This affected two groups. Older users like Anne wanted to know their booking went through and when they would be picked up. Family members like Chloe spent work breaks on the phone coordinating rides and worrying about safety.</p>
 <p>We assumed a real-time map would solve this for both, so MVP 1 was first built around live tracking.</p>
-<img src="https://framerusercontent.com/images/1XeOa9pJCcsdEK2KADt2vew63U.png" alt="MVP 1 first version with live driver tracking">
+<img src="assets/projects/1XeOa9pJCcsdEK2KADt2vew63U.png" alt="MVP 1 first version with live driver tracking">
 <p><em>MVP 1, first version: live tracking of the driver, with a Call SECC Staff button.</em></p>
 <p>My contribution: I made the Chloe persona with Florence, recorded our interviews at SECC, transcribed 3 interview recordings for the team, and helped sort our findings in an affinity map.</p>
-<img src="https://framerusercontent.com/images/UJIi7j7Uy6lQMK9YqtbCuKB6c8M.png" alt="Persona: Anne, older user">
-<img src="https://framerusercontent.com/images/RWGAw8VQia67meROB0XCHO4pJ0.png" alt="Persona: Chloe, family carer">
+<img src="assets/projects/UJIi7j7Uy6lQMK9YqtbCuKB6c8M.png" alt="Persona: Anne, older user">
+<img src="assets/projects/RWGAw8VQia67meROB0XCHO4pJ0.png" alt="Persona: Chloe, family carer">
 <p><em>Two of our three team personas: Anne (older user) and Chloe (family carer). I co-created Chloe with Florence.</em></p>` },
   { name: 'Testing', heading: "The map wasn't the problem", html: `
 <p>In my heuristic evaluation, walking through the live map from an older user's perspective, I found two high-severity issues. Users didn't know who the phone button would call, and there was no call screen. And after tapping "No" on "Has your driver arrived?", there was no next step. I recommended adding a dedicated call screen and a recovery flow.</p>
-<img src="https://framerusercontent.com/images/Muoh1Vk49ZfS6X12oOEh5afZZHU.png" alt="Heuristic evaluation table by Zongyu Lu with four usability issues; two are rated high severity">
+<img src="assets/projects/Muoh1Vk49ZfS6X12oOEh5afZZHU.png" alt="Heuristic evaluation table by Zongyu Lu with four usability issues; two are rated high severity">
 <p><em>My heuristic evaluation, done from the perspective of an imagined older user (Kimo).</em></p>
 <p>Then we met real users. Six of us went to SECC to talk with older clients. Our time there was cut short, so we only talked with five people. My job on site was recording. But these five talks changed our main idea. Many of them rarely used smartphones. A live map felt strange to them, not helpful. They liked phone calls and talking to a real person.</p>
 <p>Our team’s usability tests showed another problem. Many people could not understand the screens, but they did not want to say it. <strong>So help should not wait for them to ask. It should already be on the screen.</strong></p>
 <p>An SECC driver confirmed it. Clients are picked up from home, so they don't need to track a bus.</p>
 <p>Language was another problem. I did a follow-up interview in Mandarin with an older woman. She had never used a ride app, because they were all in English. She said she would rather call than use an app, if the staff could speak Mandarin.</p>
 <p>We dropped the live map and redesigned MVP 1 around this insight.</p>
-<img src="https://framerusercontent.com/images/lMT9eJkJNWuHWc4U25zuhkI3QU.png" alt="Affinity map excerpt">
+<img src="assets/projects/lMT9eJkJNWuHWc4U25zuhkI3QU.png" alt="Affinity map excerpt">
 <p><em>Affinity map excerpt: most participants aged 70–80 did not use mobile phones, though many were open to technology once barriers were removed.</em></p>
 <blockquote>"I'd like to learn about it, but it's hard for me. Sometimes you forget things." — Older SECC client, usability test</blockquote>` },
   { name: 'Design', heading: 'From a finding to a help layer', html: `
 <h3>From finding to fix</h3>
 <p>Following my evaluation, I designed a confirmation pop-up for the map's emergency call button: "Call SECC staff for emergency?" with Call and Cancel. Users would know exactly who they were calling, and couldn't trigger an emergency call by accident. I also enlarged the call icon from 53 to 60pt and made it a component, so one change updated every screen.</p>
-<img src="https://framerusercontent.com/images/t0D9VqnJ89JOXgzjW4BsYqkhNBI.png" alt="Two versions of the emergency call confirmation pop-up">
+<img src="assets/projects/t0D9VqnJ89JOXgzjW4BsYqkhNBI.png" alt="Two versions of the emergency call confirmation pop-up">
 <p><em>Left: my first draft, which an older client understood straight away in testing. Right: my later revision.</em></p>
 <p>In our team’s usability testing, an older client read the button and understood it straight away: “Yeah, that’s for emergency… Call SECC staff for emergency.” He said he was comfortable using it.</p>
 <p>The live map was later replaced, but the idea of a clear, confirmed call to SECC carried into our final help layer.</p>
@@ -144,19 +144,19 @@ window.VILLI_PROJECTS = [
 <p>Looking back, the dead-ends I found were symptoms of the same gap her idea addressed: when something went wrong, users had nowhere to turn.</p>
 <h3>My hi-fi version → the team's final</h3>
 <p>I designed the first hi-fi help flow, from the Help button to video guidance to "Need extra guidance?" to "Call SECC". I built it with component sets: page headers with Exit and Help for each task, navigation bars and video players. I also worked on the older-user and family-carer flows.</p>
-<img src="https://framerusercontent.com/images/ssqPn4TLLzRdg6OZP0pyiaGNbU.png" alt="Four iPhone screens of my hi-fi help flow: help prompt, video guidance, extra guidance prompt, and call SECC prompt">
+<img src="assets/projects/ssqPn4TLLzRdg6OZP0pyiaGNbU.png" alt="Four iPhone screens of my hi-fi help flow: help prompt, video guidance, extra guidance prompt, and call SECC prompt">
 <p><em>My hi-fi help flow: help prompt, video guidance, extra guidance, then a call to SECC.</em></p>
 <p>The video guidance covers every core flow in the app, including individual booking, community booking, and managing existing bookings.</p>
 <p>I also rebuilt our layouts with Apple's iOS 26 UI Kit after our tutor flagged safe-zone and status-bar issues.</p>
-<img src="https://framerusercontent.com/images/ldRycF8JzdXORO90Ghki30dlx8.png" alt="Component sets: page headers and navigation bars">
+<img src="assets/projects/ldRycF8JzdXORO90Ghki30dlx8.png" alt="Component sets: page headers and navigation bars">
 <p><em>Component sets I built: page headers with Exit and Help for each task, and navigation bars.</em></p>
 <p>In the final round, teammates simplified my flow. Each screen now shows only the video for its current task, and "Need extra guidance?" merged into a single "Do you want to call SECC for further support?" prompt.</p>
-<img src="https://framerusercontent.com/images/ou2KLlO3I1qlOdo59br9XInLk.png" alt="The team's final help flow">
+<img src="assets/projects/ou2KLlO3I1qlOdo59br9XInLk.png" alt="The team's final help flow">
 <p><em>The team's final version: one video per screen, and a single prompt to call SECC.</em></p>
 <p>Their changes removed a decision step, which is better for older users. What I'd keep from my version is the clear escalation, where each step offers the next level of help.</p>
 <h3>What SECC and industry experts said</h3>
 <p>At our expert panel, SECC and industry professionals valued the optional call support for users with lower digital confidence. They also recommended larger AM/PM touch targets, which we implemented across the booking flow.</p>
-<img src="https://framerusercontent.com/images/NMUMWzWbm63oTaF9k2tKoj9EE.png" alt="Affinity map excerpt">
+<img src="assets/projects/NMUMWzWbm63oTaF9k2tKoj9EE.png" alt="Affinity map excerpt">
 <p><em>Affinity map excerpt: participants preferred phone calls and human confirmation, but were reluctant to ask for help when confused.</em></p>` },
   { name: 'Reflection', heading: 'What I learned', html: `
 <p>Testing early saved us from polishing a feature nobody needed. Letting research overturn our own idea was the most valuable part of the project.</p>
@@ -173,7 +173,7 @@ window.VILLI_PROJECTS = [
   company: 'DEWS · Personal project',
   year: '2026',
   description: 'I defined and designed DEWS, an offline web app that helps people in Australia understand disaster warnings and act on them, in English and Chinese. I design directly in a working app built with Claude, and test every version on real devices.',
-  image: 'https://framerusercontent.com/images/4X0vaRVOkquj36PxGwi8rClpg.jpg',
+  image: 'assets/projects/4X0vaRVOkquj36PxGwi8rClpg.jpg',
   imageAlt: 'DEWS warning flow: home, the warning explained step by step, and emergency mode with a compass',
   meta: [['Role','Product definition and experience design'],['Timeline','Jun 2026 – now'],['Team','Solo, designed in code with Claude (AI)'],['Platform','Web app for phone, tablet and desktop']],
   cta: { text: 'Open the live demo', href: 'https://laika70.github.io/dews-web' },
@@ -193,15 +193,15 @@ window.VILLI_PROJECTS = [
 <p><strong>Next:</strong> talk to users. Interviews and usability tests with people new to Australia, to check which of my assumptions are true.</p>` },
   { name: 'Design', heading: 'What I designed', html: `
 <ul><li><strong>Warning flow, built on the Australian Warning System:</strong> what’s happening → how far from you → do you need to act → what to take → where to go.</li><li><strong>Emergency mode:</strong> Call 000 and “Tell family I’m safe” always at the top, a live compass pointing to the nearest real help point, and “Are you in danger?”: DEWS writes an editable help message to read out on a 000 call.</li><li><strong>Learn and Prepare:</strong> guides for bushfire, flood, storm, heatwave and earthquake, an emergency kit calculator and a household plan.</li><li><strong>Profile:</strong> an emergency card in English for responders, including access needs such as using a wheelchair or being hard of hearing.</li><li>Three layouts for phone, tablet and desktop, from one shared codebase.</li></ul>
-<img src="https://framerusercontent.com/images/RKye3tD8ULRt1HiT5h05aJ2kZZ0.jpg" alt="DEWS help message flow">
+<img src="assets/projects/RKye3tD8ULRt1HiT5h05aJ2kZZ0.jpg" alt="DEWS help message flow">
 <p><em>Help message: pick or type what’s happening → check and edit the message DEWS wrote → call 000 and read it out, or text it to someone.</em></p>
-<img src="https://framerusercontent.com/images/jScPhcWVNmu9yfDMPguQ7drm3I.jpg" alt="DEWS prepare screens">
+<img src="assets/projects/jScPhcWVNmu9yfDMPguQ7drm3I.jpg" alt="DEWS prepare screens">
 <p><em>Prepare before it happens: learn about each disaster, build a kit, fill in an emergency card for responders.</em></p>` },
   { name: 'Key decisions', heading: 'Decisions that keep people safe', html: `
 <ul><li><strong>Official refuge points only.</strong> The map first included crowd-mapped “assembly points”, some of them fire-drill points inside the M5 tunnel. People act on what the map shows, so I removed them all and switched to the official NSW RFS list of 240 Neighbourhood Safer Places in Greater Sydney, each shown with its source and check date.</li><li><strong>A help flow designed for panic.</strong> Typing is hard in an emergency, so people pick what’s happening and DEWS drafts an editable help message in English, with voice input. I proposed this flow; once research showed that 000 can’t receive text messages, I changed it so people read the message out to the operator instead of sending it.</li><li><strong>Only official advice.</strong> Every safety step comes from an official source such as NSW RFS or NSW SES, shown with its source and date. AI never writes survival advice.</li><li><strong>The official level decides.</strong> Whether to leave or shelter comes from the official warning, never from the app.</li><li><strong>Red only for emergencies.</strong> Everything else uses calm, low-saturation colour, based on research showing saturation raises arousal more than hue does.</li><li><strong>“You are here” in violet.</strong> Blue already meant drinking water, so the user’s position got a colour no place uses.</li></ul>` },
   { name: 'Where it is now', heading: 'Accessibility, testing and next steps', html: `
 <p>Extra-large text, screen-reader labels and the same meaning in English and Chinese on every screen. In testing: automated WCAG 2.2 AA checks on 19 screens, in light and dark mode, both languages and four screen sizes.</p>
-<img src="https://framerusercontent.com/images/ikMPNfEonx5b7Kwgpkbfq2hMDYc.jpg" alt="DEWS desktop layout">
+<img src="assets/projects/ikMPNfEonx5b7Kwgpkbfq2hMDYc.jpg" alt="DEWS desktop layout">
 <p>The live demo uses sample warnings. Real NSW RFS bushfire warnings are in testing. Next: usability tests with 5 to 8 international students, then push notifications.</p>` }
   ]
 }
