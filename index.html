@@ -17,13 +17,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#05080b;font-family:-a
 #dt-card{position:absolute;overflow:hidden;border-radius:16px;border:1px solid rgba(140,150,255,0.5);background:#090c16;box-shadow:0 0 30px rgba(140,150,255,0.22),inset 0 0 16px rgba(140,150,255,0.08);transition:left 700ms cubic-bezier(.2,.8,.2,1),top 700ms cubic-bezier(.2,.8,.2,1),width 700ms cubic-bezier(.2,.8,.2,1),height 700ms cubic-bezier(.2,.8,.2,1),border-radius 700ms ease;}
 #dt-scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;opacity:0;transition:opacity 500ms ease;scrollbar-width:thin;scrollbar-color:rgba(140,150,255,0.35) transparent;}
 #dt-card.ready #dt-scroll{opacity:1;}
-#dt-in{max-width:680px;margin:0 auto;padding:max(84px,26vh) 28px 45vh;color:#c3c9e6;font-size:15px;line-height:1.72;}
-#dt-light{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 900ms ease;}
-#dt-card.ready #dt-light{opacity:1;}
+#dt-in{max-width:680px;margin:0 auto;padding:84px 28px 96px;color:#c3c9e6;font-size:15px;line-height:1.72;}
 #dt-close{position:absolute;top:14px;right:14px;z-index:3;height:34px;padding:0 16px;border-radius:999px;border:1px solid rgba(140,150,255,0.7);background:rgba(18,22,40,0.6);color:#c9ceff;font:500 13px/32px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer;opacity:0;transition:opacity 400ms ease;box-shadow:0 0 10px rgba(140,150,255,0.45);}
 #dt-card.ready #dt-close{opacity:1;}
 #dt-close:focus-visible,#dt-in a:focus-visible{outline:2px solid #c9ceff;outline-offset:3px;}
-#dt-in .dt-b{transition:filter 260ms linear,opacity 260ms linear;}
 #dt-in .k{font-size:12px;color:#8f98d8;letter-spacing:.02em;margin:0 0 10px;}
 #dt-in h1{font-size:30px;line-height:1.25;font-weight:500;color:#eef0ff;margin:0 0 14px;text-shadow:0 0 18px rgba(140,150,255,0.35);}
 #dt-in .lead{font-size:16px;color:#d6dbf5;margin:0 0 26px;}
@@ -41,27 +38,29 @@ html,body{margin:0;height:100%;overflow:hidden;background:#05080b;font-family:-a
 #dt-in li{margin:0 0 8px;}
 #dt-in img{display:block;width:100%;height:auto;border-radius:12px;margin:18px 0 10px;border:1px solid rgba(140,150,255,0.18);}
 #dt-in .vid{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;margin:0 0 26px;border:1px solid rgba(140,150,255,0.25);}
+#dt-in .yt{display:block;text-decoration:none;}
+#dt-in .yt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;margin:0;border:0;border-radius:0;opacity:.75;}
+#dt-in .yt span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 20px;border-radius:999px;background:rgba(18,22,40,0.8);border:1px solid rgba(140,150,255,0.8);color:#eef0ff;font-size:14px;white-space:nowrap;box-shadow:0 0 14px rgba(140,150,255,0.45);}
 #dt-in .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
 #dt-in blockquote{margin:18px 0;padding:4px 0 4px 16px;border-left:2px solid rgba(140,150,255,0.7);color:#e4e8ff;}
 #dt-in a{color:#c9ceff;}
-@media (max-width:600px){#dt-in{padding:max(72px,20vh) 18px 40vh;font-size:14.5px;}#dt-in h1{font-size:24px;}#dt-in .meta{grid-template-columns:1fr;}}
+@media (max-width:600px){#dt-in{padding:72px 18px 72px;font-size:14.5px;}#dt-in h1{font-size:24px;}#dt-in .meta{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
-<h2 class="sr-only">Version 62: deep-sea villi portfolio. Open a project card to read the full case study in a large card lit by a beam of light.</h2>
+<h2 class="sr-only">Version 63: deep-sea villi portfolio. Open a project card to read the full case study in a large card.</h2>
 <div id="wrap" style="position:relative;width:100%;overflow:hidden;background:#05080b;touch-action:none;">
 <canvas id="c" style="position:absolute;inset:0;width:100%;height:100%;display:block;"></canvas>
-<div style="position:absolute;left:14px;top:10px;font-size:12px;color:#9fb2b7;pointer-events:none;z-index:6;">Designing my new portfolio · work in progress</div>
+<div style="position:absolute;left:14px;top:10px;font-size:12px;color:#b4c3c8;text-shadow:0 0 4px #05080b,0 0 10px #05080b,0 0 18px #05080b;pointer-events:none;z-index:6;">Designing my new portfolio · work in progress</div>
 <div id="center" style="position:absolute;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:14px;z-index:2;"></div>
 <div id="hit" role="button" tabindex="0" aria-label="Open navigation" style="position:absolute;cursor:pointer;border-radius:40%;z-index:4;"></div>
 <div id="zone" style="position:absolute;z-index:4;display:none;"></div>
 <div id="nav" style="position:absolute;inset:0;pointer-events:none;z-index:5;"></div>
-<div id="hint" style="position:absolute;right:14px;bottom:10px;font-size:12px;color:#7f959b;pointer-events:none;z-index:6;">Move your mouse around to explore</div>
+<div id="hint" style="position:absolute;right:14px;bottom:10px;font-size:12px;color:#a9babf;text-shadow:0 0 4px #05080b,0 0 10px #05080b,0 0 18px #05080b;pointer-events:none;z-index:6;">Move your mouse around to explore</div>
 <div id="detail" role="dialog" aria-modal="true" aria-labelledby="dt-title">
 <div id="dt-back"></div>
 <div id="dt-card">
 <div id="dt-scroll"><div id="dt-in"></div></div>
-<canvas id="dt-light" aria-hidden="true"></canvas>
 <button id="dt-close" type="button">← Back to projects</button>
 </div>
 </div>
@@ -209,73 +208,39 @@ window.VILLI_PROJECTS = [
 ];
 </script>
 <script>
-// 项目大卡片（第 62 版）：点项目卡片，卡片展开成大卡片；一束光从左上角照到大卡片中央，轻轻晃动；
-// 上下滚动时，离光斑越远的文字和图片越暗、越模糊
+// 项目大卡片（第 62 版起）：点项目卡片，卡片展开成大卡片，直接显示完整项目内容（第 63 版去掉了光照效果）
 window.VilliDetail=(()=>{
 const P=window.VILLI_PROJECTS||[];
 const wrap=document.getElementById('wrap'),root=document.getElementById('detail'),card=document.getElementById('dt-card'),
-scroll=document.getElementById('dt-scroll'),inner=document.getElementById('dt-in'),light=document.getElementById('dt-light'),
-lx=light.getContext('2d'),closeB=document.getElementById('dt-close');
+scroll=document.getElementById('dt-scroll'),inner=document.getElementById('dt-in'),closeB=document.getElementById('dt-close');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let src=null,raf=0,blocks=[],t0=0,isOpen=false,LS=0.35,ease=0;
+let src=null,isOpen=false;
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 function build(p){
  let h=`<p class="k">${esc(p.company)} · ${esc(p.year)}</p><h1 id="dt-title">${esc(p.title)}</h1><p class="lead">${esc(p.description)}</p>`;
  h+=`<div class="meta">${p.meta.map(m=>`<div><span>${esc(m[0])}</span>${esc(m[1])}</div>`).join('')}</div>`;
  if(p.cta)h+=`<a class="cta" href="${p.cta.href}" target="_blank" rel="noopener">${esc(p.cta.text)} ↗</a>`;
  if(p.image)h+=`<img src="${p.image}" alt="${esc(p.imageAlt||'')}">`;
- if(p.youtube)h+=`<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${p.youtube}" title="${esc(p.title)} video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+ // YouTube 不允许在本地文件（file://）里嵌入播放（会报错 153），本地打开时改成封面图 + 去 YouTube 看的链接
+ if(p.youtube)h+=location.protocol==='file:'?`<a class="vid yt" href="https://youtu.be/${p.youtube}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${p.youtube}/hqdefault.jpg" alt=""><span>▶ Watch the video on YouTube</span></a>`:`<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${p.youtube}" title="${esc(p.title)} video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
  p.sections.forEach(s=>{h+=`<p class="sec">${esc(s.name)}</p><h2>${esc(s.heading)}</h2>${s.html}`;});
  inner.innerHTML=h;
  inner.querySelectorAll('img').forEach(im=>{im.loading='lazy';im.decoding='async';});
- blocks=[...inner.children].map(el=>{el.classList.add('dt-b');return{el,b:-1};});
 }
 function finalRect(){const W=wrap.clientWidth,H=wrap.clientHeight,n=W<600;const w=n?W-16:Math.min(900,W*0.9),h=n?H-16:H*0.9;return{l:(W-w)/2,t:(H-h)/2,w,h};}
 function rectOf(el){const r=el.getBoundingClientRect(),w=wrap.getBoundingClientRect();return{l:r.left-w.left,t:r.top-w.top,w:r.width,h:r.height};}
 function place(r){card.style.left=r.l+'px';card.style.top=r.t+'px';card.style.width=r.w+'px';card.style.height=r.h+'px';}
-function sizeLight(){const r=card.getBoundingClientRect();light.width=Math.max(1,Math.round(r.width*LS));light.height=Math.max(1,Math.round(r.height*LS));}
-// 光：先把整张卡片压暗，再沿着「左上角 → 光斑」的光束和光斑本身把暗挖开，最后叠一层淡淡的紫色光
-function drawLight(t){
- const w=light.width,h=light.height;if(!w)return h*0.5;
- const k=reduce?0:1,j=Math.min(w,h);
- const sx=w*0.5+k*(Math.sin(t*0.53)*0.035*w+Math.sin(t*1.37)*0.012*w),
-       sy=h*0.47+k*(Math.sin(t*0.41+1.3)*0.035*h+Math.sin(t*1.71)*0.012*h),
-       pulse=1+k*0.05*Math.sin(t*2.3),ox=-0.08*w,oy=-0.12*h;
- lx.globalCompositeOperation='source-over';lx.clearRect(0,0,w,h);
- lx.fillStyle=`rgba(3,5,10,${0.78*ease})`;lx.fillRect(0,0,w,h);
- lx.globalCompositeOperation='destination-out';
- const a=Math.atan2(sy-oy,sx-ox),L=Math.hypot(sx-ox,sy-oy),spr=0.2+k*0.012*Math.sin(t*0.9);
- lx.save();lx.translate(ox,oy);lx.rotate(a);
- const g1=lx.createLinearGradient(0,0,L*1.25,0);g1.addColorStop(0,'rgba(0,0,0,0.55)');g1.addColorStop(0.75,'rgba(0,0,0,0.4)');g1.addColorStop(1,'rgba(0,0,0,0)');
- lx.fillStyle=g1;lx.beginPath();lx.moveTo(0,-j*0.02);lx.lineTo(L*1.25,-L*1.25*Math.tan(spr));lx.lineTo(L*1.25,L*1.25*Math.tan(spr));lx.lineTo(0,j*0.02);lx.closePath();lx.fill();lx.restore();
- const rx=w*0.46*pulse,ry=h*0.3*pulse;lx.save();lx.translate(sx,sy);lx.scale(1,ry/rx);
- const g2=lx.createRadialGradient(0,0,0,0,0,rx);g2.addColorStop(0,'rgba(0,0,0,1)');g2.addColorStop(0.5,'rgba(0,0,0,0.92)');g2.addColorStop(1,'rgba(0,0,0,0)');
- lx.fillStyle=g2;lx.beginPath();lx.arc(0,0,rx,0,Math.PI*2);lx.fill();lx.restore();
- lx.globalCompositeOperation='lighter';
- lx.save();lx.translate(ox,oy);lx.rotate(a);
- const g3=lx.createLinearGradient(0,0,L*1.2,0);g3.addColorStop(0,`rgba(200,206,255,${0.16*ease})`);g3.addColorStop(1,'rgba(140,150,255,0)');
- lx.fillStyle=g3;lx.beginPath();lx.moveTo(0,0);lx.lineTo(L*1.2,-L*1.2*Math.tan(spr*0.8));lx.lineTo(L*1.2,L*1.2*Math.tan(spr*0.8));lx.closePath();lx.fill();lx.restore();
- return sy/h;
-}
-// 文字：离光斑越远，越暗、越模糊（最多模糊 2.4px、暗到 40%）
-function shade(spot){
- const cr=card.getBoundingClientRect(),cy=cr.top+cr.height*spot,half=cr.height*0.5;
- for(const o of blocks){const r=o.el.getBoundingClientRect();if(r.bottom<cr.top-40||r.top>cr.bottom+40)continue;
-  const d=Math.max(0,r.top-cy,cy-r.bottom)/half,v=Math.min(1,Math.max(0,(d-0.28)/0.6)),q=Math.round(v*12)/12;
-  if(q===o.b)continue;o.b=q;o.el.style.filter=q&&!reduce?`blur(${(q*2.4).toFixed(2)}px)`:'none';o.el.style.opacity=(1-q*0.6).toFixed(2);}
-}
-function loop(now){if(!isOpen)return;const t=(now-t0)/1000;ease=Math.min(1,ease+0.03);const s=drawLight(t);shade(s);raf=requestAnimationFrame(loop);}
 function open(i,el){const p=P[i];if(!p||isOpen)return;isOpen=true;src=el;build(p);scroll.scrollTop=0;
  root.classList.add('on');card.classList.remove('ready');card.style.transition='none';card.style.borderRadius='16px';place(rectOf(el));el.style.visibility='hidden';
  card.offsetWidth;card.style.transition='';requestAnimationFrame(()=>{root.classList.add('open');card.style.borderRadius='20px';place(finalRect());});
- const done=()=>{card.removeEventListener('transitionend',done);if(!isOpen)return;sizeLight();ease=0;card.classList.add('ready');t0=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);closeB.focus({preventScroll:true});};
+ const done=()=>{card.removeEventListener('transitionend',done);if(!isOpen)return;card.classList.add('ready');closeB.focus({preventScroll:true});};
  card.addEventListener('transitionend',done);setTimeout(done,reduce?50:760);}
-function close(){if(!isOpen)return;isOpen=false;cancelAnimationFrame(raf);card.classList.remove('ready');root.classList.remove('open');
+function close(){if(!isOpen)return;isOpen=false;card.classList.remove('ready');root.classList.remove('open');
  setTimeout(()=>{if(src)place(rectOf(src));card.style.borderRadius='16px';},150);
- setTimeout(()=>{root.classList.remove('on');if(src){src.style.visibility='';src.focus({preventScroll:true});}src=null;inner.innerHTML='';blocks=[];},900);}
+ setTimeout(()=>{root.classList.remove('on');if(src){src.style.visibility='';src.focus({preventScroll:true});}src=null;inner.innerHTML='';},900);}
 closeB.addEventListener('click',close);document.getElementById('dt-back').addEventListener('click',close);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen)close();});
-addEventListener('resize',()=>{if(isOpen){place(finalRect());sizeLight();blocks.forEach(o=>o.b=-1);}});
+addEventListener('resize',()=>{if(isOpen)place(finalRect());});
 ['wheel','touchmove','pointermove','pointerdown'].forEach(ev=>root.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
 return{open,close,isOpen:()=>isOpen};
 })();
@@ -395,16 +360,16 @@ css(b,{height:'34px',padding:'0 16px','font-size':'13px',background:on?'rgba(140
 const PROJ=[{t:'SECC — Accessible Transport App',k:'SECC · UTS Capstone · 2026',d:'Helping older adults in Sydney book community transport, with in-app video guidance and a phone-call fallback.',tags:['UX research','Usability testing','Figma']},{t:'DEWS — Disaster Early Warning System',k:'DEWS · Personal project · 2026',d:'An offline web app that helps people in Australia understand disaster warnings and act on them, in English and Chinese.',tags:['Product definition','Designed in code']},{t:'More projects surfacing soon',k:'',d:'',tags:[],ghost:true}];
 const CSH='0 0 14px rgba(140,150,255,0.18), inset 0 0 12px rgba(140,150,255,0.08)';
 const cards=PROJ.map(p=>{const el=document.createElement('div');el.setAttribute('role','button');el.tabIndex=-1;
-css(el,{position:'relative',padding:p.ghost?'14px 20px':'18px 20px','border-radius':'16px',border:`1px solid rgba(140,150,255,${p.ghost?0.25:0.5})`,background:p.ghost?'rgba(14,18,30,0.25)':'rgba(14,18,30,0.55)','backdrop-filter':'blur(16px) saturate(130%)','-webkit-backdrop-filter':'blur(16px) saturate(130%)','box-shadow':p.ghost?'none':CSH,transition:'opacity 600ms ease, translate 700ms cubic-bezier(.2,.8,.2,1)',opacity:'0',translate:'0 24px','pointer-events':'none'});
-if(!p.ghost){const k=document.createElement('div');k.textContent=p.k;css(k,{'font-size':'12px',color:'#8f98d8','margin-bottom':'6px'});el.appendChild(k);}
-el._k=el.firstChild;const t=document.createElement('div');el._t=t;t.textContent=p.t;css(t,{'font-size':p.ghost?'13px':'17px','font-weight':'500',color:p.ghost?'#7f88b8':'#e4e8ff','margin-bottom':p.ghost?'0':'6px'});el.appendChild(t);
+css(el,{position:'relative',padding:p.ghost?'14px 20px':'18px 20px','border-radius':'16px',border:`1px solid rgba(140,150,255,${p.ghost?0.25:0.5})`,background:p.ghost?'rgba(14,18,30,0.6)':'rgba(14,18,30,0.8)','backdrop-filter':'blur(16px) saturate(130%)','-webkit-backdrop-filter':'blur(16px) saturate(130%)','box-shadow':p.ghost?'none':CSH,transition:'opacity 600ms ease, translate 700ms cubic-bezier(.2,.8,.2,1)',opacity:'0',translate:'0 24px','pointer-events':'none'});
+if(!p.ghost){const k=document.createElement('div');k.textContent=p.k;css(k,{'font-size':'12px',color:'#aab2ea','margin-bottom':'6px'});el.appendChild(k);}
+el._k=el.firstChild;const t=document.createElement('div');el._t=t;t.textContent=p.t;css(t,{'font-size':p.ghost?'13px':'17px','font-weight':'500',color:p.ghost?'#9aa3dc':'#e4e8ff','margin-bottom':p.ghost?'0':'6px'});el.appendChild(t);
 if(p.d){const d=document.createElement('div');el._d=d;d.textContent=p.d;css(d,{'font-size':'13px','line-height':'1.55',color:'#aeb6d8','margin-bottom':'10px'});el.appendChild(d);}
 if(p.tags.length){const tw=document.createElement('div');css(tw,{display:'flex',gap:'6px','flex-wrap':'wrap'});p.tags.forEach(x=>{const s=document.createElement('span');s.textContent=x;css(s,{'font-size':'11px',padding:'3px 9px','border-radius':'999px',border:'1px solid rgba(140,150,255,0.35)',color:'#c9ceff'});tw.appendChild(s);});el.appendChild(tw);}
 center.appendChild(el);return el;});
 // 第 62 版：点项目卡片 → 展开成大卡片（详情见上面的 VilliDetail）
 cards.forEach((el,i)=>{if(PROJ[i].ghost)return;el.style.cursor='pointer';el.setAttribute('aria-label','Open case study: '+PROJ[i].t);el.addEventListener('pointerdown',e=>e.stopPropagation());el.addEventListener('click',()=>window.VilliDetail.open(i,el));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();window.VilliDetail.open(i,el);}});});
 const phWrap=document.createElement('div');css(phWrap,{position:'absolute',left:'0',right:'0',top:'50%',transform:'translateY(-50%)','pointer-events':'none'});
-const ph=document.createElement('div');css(ph,{position:'relative',padding:'28px 26px','border-radius':'16px',border:'1px solid rgba(140,150,255,0.5)',background:'rgba(14,18,30,0.55)','backdrop-filter':'blur(16px) saturate(130%)','-webkit-backdrop-filter':'blur(16px) saturate(130%)','box-shadow':CSH,transition:'opacity 600ms ease, translate 700ms cubic-bezier(.2,.8,.2,1)',opacity:'0',translate:'0 24px','pointer-events':'none'});
+const ph=document.createElement('div');css(ph,{position:'relative',padding:'28px 26px','border-radius':'16px',border:'1px solid rgba(140,150,255,0.5)',background:'rgba(14,18,30,0.8)','backdrop-filter':'blur(16px) saturate(130%)','-webkit-backdrop-filter':'blur(16px) saturate(130%)','box-shadow':CSH,transition:'opacity 600ms ease, translate 700ms cubic-bezier(.2,.8,.2,1)',opacity:'0',translate:'0 24px','pointer-events':'none'});
 const phT=document.createElement('div');css(phT,{'font-size':'12px',color:'#8f98d8','margin-bottom':'8px','letter-spacing':'0.02em'});ph.appendChild(phT);
 const phH=document.createElement('div');phH.textContent='Under construction';css(phH,{'font-size':'22px','font-weight':'500',color:'#e4e8ff','margin-bottom':'8px'});ph.appendChild(phH);
 const phD=document.createElement('div');phD.textContent='This part of the sea is still being explored. Check back soon.';css(phD,{'font-size':'13px','line-height':'1.55',color:'#aeb6d8'});ph.appendChild(phD);phWrap.appendChild(ph);center.appendChild(phWrap);

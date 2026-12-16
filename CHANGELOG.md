@@ -2,6 +2,11 @@
 
 每个版本的 HTML 也存放在电脑：桌面 / work / Portfolio / new portfolio，文件名为 `新作品集demo_vXX.html`。
 
+## v63 · 2026-12-16
+- **去掉光照效果**：大卡片里不再有光束、压暗和文字模糊，点开项目就直接看清全部内容；内容从卡片顶部开始排。
+- **视频**：在网站上（GitHub Pages）照常嵌入播放。从电脑本地直接双击打开 HTML 时，YouTube 不允许嵌入播放（会报「错误 153」），所以本地改为显示视频封面 + 「Watch the video on YouTube」链接。
+- **对比度（WCAG）**：项目小卡片背景从 55% 不透明提高到 80%，卡片上的小字颜色提亮（#8f98d8 → #aab2ea，「More projects」#7f88b8 → #9aa3dc）；左上角说明和右下角提示加了深色描边阴影并提亮，避免压在亮绒毛上时看不清。
+
 ## v62 · 2026-12-16
 - **项目大卡片**：在 Projects 页点 SECC 或 DEWS 卡片，卡片从原位置放大成大卡片（Esc、点外面或「← Back to projects」收回到原卡片）。
 - **完整项目内容**：把 Framer 作品集（zongyulu.framer.website）里 SECC、DEWS 两个 case study 的文字、图片、排版、YouTube 视频和原型/Demo 链接搬了过来。SECC 里原本隐藏的「Looking back」一节保持隐藏。
