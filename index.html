@@ -66,7 +66,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#05080b;font-family:-a
 </div>
 </div>
 <script>
-// Project case studies, copied from the Framer portfolio (zongyulu.framer.website) on 2026-12-16.
+// Project case studies, copied from the Framer portfolio (zongyulu.framer.website) on 2026-12-16, synced 2026-12-23.
 // Images are served from Framer's CDN (framerusercontent.com).
 window.VILLI_PROJECTS = [
 {
@@ -117,7 +117,9 @@ window.VILLI_PROJECTS = [
 <p>My contribution: I made the Chloe persona with Florence, recorded our interviews at SECC, transcribed 3 interview recordings for the team, and helped sort our findings in an affinity map.</p>
 <img src="assets/projects/UJIi7j7Uy6lQMK9YqtbCuKB6c8M.png" alt="Persona: Anne, older user">
 <img src="assets/projects/RWGAw8VQia67meROB0XCHO4pJ0.png" alt="Persona: Chloe, family carer">
-<p><em>Two of our three team personas: Anne (older user) and Chloe (family carer). I co-created Chloe with Florence.</em></p>` },
+<p><em>Two of our three team personas: Anne (older user) and Chloe (family carer). I co-created Chloe with Florence.</em></p>
+<img src="assets/projects/XpjPTYJeNZWwrvdLbVP9CS4PYyI.png" alt="Journey map of an older SECC client booking community transport, across six stages from planning the trip to changing a booking or getting help, showing actions, feelings, pain points and design responses.">
+<p><em>Older client journey, synthesised from our team interviews, usability testing and affinity diagramming. The lowest-confidence moments — booking, waiting, and getting help — shaped our help layer.</em></p>` },
   { name: 'Testing', heading: "The map wasn't the problem", html: `
 <p>In my heuristic evaluation, walking through the live map from an older user's perspective, I found two high-severity issues. Users didn't know who the phone button would call, and there was no call screen. And after tapping "No" on "Has your driver arrived?", there was no next step. I recommended adding a dedicated call screen and a recovery flow.</p>
 <img src="assets/projects/Muoh1Vk49ZfS6X12oOEh5afZZHU.png" alt="Heuristic evaluation table by Zongyu Lu with four usability issues; two are rated high severity">
@@ -172,7 +174,7 @@ window.VILLI_PROJECTS = [
   title: 'Disaster readiness in English and 中文',
   company: 'DEWS · Personal project',
   year: '2026',
-  description: 'I defined and designed DEWS, an offline web app that helps people in Australia understand disaster warnings and act on them, in English and Chinese. I design directly in a working app built with Claude, and test every version on real devices.',
+  description: 'I led the product and UX of DEWS, an offline web app that helps people in Australia understand disaster warnings and act on them, in English and Chinese. I design directly in a working app built with Claude, and test every version on real devices.',
   image: 'assets/projects/4X0vaRVOkquj36PxGwi8rClpg.jpg',
   imageAlt: 'DEWS warning flow: home, the warning explained step by step, and emergency mode with a compass',
   meta: [['Role','Product definition and experience design'],['Timeline','Jun 2026 – now'],['Team','Solo, designed in code with Claude (AI)'],['Platform','Web app for phone, tablet and desktop']],
@@ -183,10 +185,10 @@ window.VILLI_PROJECTS = [
 <p>DEWS helps people in Australia get ready for disasters and act when a warning arrives, in English and Chinese. It works offline, so the guides, the emergency card and nearby safe places are still there with no internet. The first users are international students in Sydney.</p>
 <p><em>Warning flow: home → the warning explained step by step (what, how far, what to do) → emergency mode with a compass to the nearest real help point.</em></p>` },
   { name: 'My role', heading: 'Designing in a working app, not in Figma', html: `
-<p>I own the product direction of DEWS: the problem, who it’s for, what it does and how it flows, and the visual direction. I don’t draw screens in Figma first. I design directly in a working app with Claude, an AI assistant that writes most of the code. I decide what to build and why, test every version on real phones, a tablet and a Mac, and approve each change. Every decision is logged in the project’s design-decisions file, with who proposed it and why.</p>` },
+<p>I own the product direction of DEWS: the problem, who it’s for, what it does and how it flows, and I direct the visual decisions. I don’t draw screens in Figma first. I design directly in a working app with Claude, an AI assistant that writes most of the code. I decide what to build and why, test every version on real phones, a tablet and a Mac, and approve each change. Every decision is logged in the project’s design-decisions file, with who proposed it and why.</p>` },
   { name: 'Process', heading: 'Design in code, test on real devices, repeat', html: `
 <p><strong>June:</strong> idea and first demo. I started with a big question: a disaster app for everyone. Looking at existing apps such as HAVEN and the Red Cross app, I narrowed it to offline survival guidance first, and built a quick web demo with three large buttons.</p>
-<p><strong>October:</strong> full redesign (v2). The demo proved the idea but not the experience. I redesigned features, UI and flows around four core tasks, and started a decision log recording who decided what and why.</p>
+<p><strong>October:</strong> full redesign (v2). The demo proved the idea but not the experience. I reworked features and flows around four core tasks, directed the UI changes, and started a decision log recording who decided what and why.</p>
 <p><strong>Testing on my phone, tablet and Mac changed the design.</strong> The red felt glaring, so red is now only for emergencies. “Me” was unclear, so it became “Profile”. Location failed indoors, so safe places are now stored in the app. The desktop layout was too small on a tablet, so I added a tablet version. An offline test showed the “warnings may be out of date” note was the least visible message on screen, so it now sits on the warning card itself.</p>
 <p><strong>November:</strong> real warnings and accessibility. Live NSW RFS bushfire warnings, a short guided tour on every screen, and an automated WCAG 2.2 AA audit (in testing).</p>
 <p><strong>A new idea:</strong> “Are you in danger?” Typing is hard in a panic, so DEWS drafts a help message people can edit and read out on a 000 call.</p>
@@ -231,7 +233,7 @@ function finalRect(){const W=wrap.clientWidth,H=wrap.clientHeight,n=W<600;const 
 function rectOf(el){const r=el.getBoundingClientRect(),w=wrap.getBoundingClientRect();return{l:r.left-w.left,t:r.top-w.top,w:r.width,h:r.height};}
 function place(r){card.style.left=r.l+'px';card.style.top=r.t+'px';card.style.width=r.w+'px';card.style.height=r.h+'px';}
 function open(i,el){const p=P[i];if(!p||isOpen)return;isOpen=true;src=el;build(p);scroll.scrollTop=0;
- root.classList.add('on');card.classList.remove('ready');const ctr=document.getElementById('center');ctr.style.transition='opacity 400ms ease';ctr.style.opacity='0';card.style.transition='none';card.style.borderRadius='16px';place(rectOf(el));el.style.visibility='hidden';
+ root.classList.add('on');scroll.scrollTop=0;card.classList.remove('ready');const ctr=document.getElementById('center');ctr.style.transition='opacity 400ms ease';ctr.style.opacity='0';card.style.transition='none';card.style.borderRadius='16px';place(rectOf(el));el.style.visibility='hidden';
  card.offsetWidth;card.style.transition='';requestAnimationFrame(()=>{root.classList.add('open');card.style.borderRadius='20px';place(finalRect());});
  const done=()=>{card.removeEventListener('transitionend',done);if(!isOpen)return;card.classList.add('ready');closeB.focus({preventScroll:true});};
  card.addEventListener('transitionend',done);setTimeout(done,reduce?50:760);}

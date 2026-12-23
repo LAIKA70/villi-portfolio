@@ -2,6 +2,13 @@
 
 每个版本的 HTML 也存放在电脑：桌面 / work / Portfolio / new portfolio，文件名为 `新作品集demo_vXX.html`。
 
+## v66 · 2026-12-23
+- **内容与 Framer 作品集同步**：
+  - SECC：「Early work & research」最后（两张 persona 之后）加入 older client journey map 图和图注。
+  - DEWS：开头改为 “I led the product and UX of DEWS…”；My role 改为 “…and I direct the visual decisions”；October 那段改为 “I reworked features and flows…, directed the UI changes…”。
+- 修复：看完一个项目再打开另一个时，大卡片现在从顶部开始显示（以前会停在上一个项目的滚动位置）。
+- 动效、布局和样式没有改动。
+
 ## v65 · 2026-12-16
 - **大卡片改成毛玻璃**：和项目小卡片一样半透明 + 背景模糊（72% 不透明、模糊 18px），能透过卡片看到后面飘动的绒毛；卡片外的压暗从 60% 降到 18%。
 - 大卡片打开时，后面的其它项目小卡片淡出，避免透过玻璃互相干扰；关闭时再淡入。
